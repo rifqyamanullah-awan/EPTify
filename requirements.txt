@@ -1,0 +1,6 @@
+customtkinter
+pydantic
+pyttsx3
+pdfplumber
+python-docx
+openai

@@ -1,0 +1,1 @@
+"""Ekstraktor teks dari berkas."""

@@ -1,0 +1,1 @@
+"""Logika murni EPTify."""

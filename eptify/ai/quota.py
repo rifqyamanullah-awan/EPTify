@@ -1,0 +1,1 @@
+"""Pembatasan pemakaian AI harian."""

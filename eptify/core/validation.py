@@ -1,0 +1,1 @@
+"""Validasi dokumen soal."""
