@@ -1,6 +1,10 @@
-"""Pintu masuk aplikasi EPTify Desktop."""
+from eptify.ui.app import EPTifyApp
 
-from eptify.ui.app import run_app
+
+def main() -> None:
+    app = EPTifyApp()
+    app.mainloop()
+
 
 if __name__ == "__main__":
-    run_app()
+    main()

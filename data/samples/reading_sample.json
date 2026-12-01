@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "kind": "question_set",
+  "title": "Contoh Soal Reading EPT - Set 1",
+  "source": {
+    "origin": "own"
+  },
+  "sections": [
+    {
+      "type": "reading",
+      "passages": [
+        {
+          "id": "p1",
+          "title": "Urban Green Spaces and Mental Fatigue",
+          "paragraphs": [
+            [
+              "Modern urban environments demand continuous directed attention from residents, whether navigating crowded streets or processing digital notifications.",
+              "According to Attention Restoration Theory, prolonged mental effort depletes cognitive resources and leads to irritability and reduced concentration."
+            ],
+            [
+              "Parks and botanical gardens offer a contrasting setting characterized by soft fascination, where natural elements gently engage the mind without requiring effort.",
+              "Studies demonstrate that even a twenty-minute walk in a tree-lined park significantly improves working memory scores compared to walking along a busy commercial avenue."
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Bioluminescence in Deep-Sea Organisms",
+          "paragraphs": [
+            [
+              "Below a depth of two hundred meters, sunlight becomes too faint to support photosynthesis, plunging the ocean into perpetual twilight.",
+              "To survive in this dark zone, more than seventy percent of deep-sea organisms produce their own light through a chemical reaction involving luciferin and the enzyme luciferase."
+            ],
+            [
+              "This biological light serves multiple ecological functions, including attracting prey, deterring predators with sudden flashes, and signaling potential mates across vast distances."
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "passage_id": "p1",
+          "question": "What is the main idea of the first passage?",
+          "choices": {
+            "A": "Urban transportation systems cause severe air pollution",
+            "B": "Natural green spaces help restore cognitive attention depleted by city life",
+            "C": "Digital notifications improve working memory in adults",
+            "D": "Botanical gardens are more expensive to maintain than commercial avenues"
+          },
+          "answer": "B",
+          "explanation": "Paragraf pertama menjelaskan kelelahan perhatian akibat lingkungan kota, sedangkan paragraf kedua menjelaskan bagaimana taman hijau memulihkan daya konsentrasi dan memori kerja."
+        },
+        {
+          "id": "r2",
+          "passage_id": "p1",
+          "question": "According to paragraph 2, how long of a walk in a park can improve working memory?",
+          "choices": {
+            "A": "Five minutes",
+            "B": "Ten minutes",
+            "C": "Twenty minutes",
+            "D": "Two hours"
+          },
+          "answer": "C",
+          "explanation": "Pada kalimat kedua paragraf kedua tertulis secara langsung bahwa berjalan kaki selama dua puluh menit di taman berpohon meningkatkan skor memori kerja."
+        },
+        {
+          "id": "r3",
+          "passage_id": "p2",
+          "question": "What chemical substances are involved in deep-sea bioluminescence?",
+          "choices": {
+            "A": "Chlorophyll and oxygen",
+            "B": "Luciferin and luciferase",
+            "C": "Carbon dioxide and nitrogen",
+            "D": "Sodium and magnesium"
+          },
+          "answer": "B",
+          "explanation": "Paragraf pertama bacaan kedua menyebutkan bahwa cahaya dihasilkan melalui reaksi kimia yang melibatkan luciferin dan enzim luciferase."
+        },
+        {
+          "id": "r4",
+          "passage_id": "p2",
+          "question": "Which of the following is NOT mentioned as a function of bioluminescence?",
+          "choices": {
+            "A": "Attracting prey",
+            "B": "Deterring predators",
+            "C": "Signaling mates",
+            "D": "Supporting photosynthesis"
+          },
+          "answer": "D",
+          "explanation": "Paragraf pertama menyatakan bahwa pada kedalaman tersebut cahaya tidak cukup untuk fotosintesis, sedangkan menarik mangsa, mengejutkan pemangsa, dan memberi sinyal pasangan disebutkan pada paragraf kedua."
+        }
+      ]
+    }
+  ]
+}
