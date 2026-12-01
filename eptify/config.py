@@ -7,7 +7,7 @@ SETTINGS_FILE = APP_DIR / "settings.json"
 FALLBACK_SETS_FILE = APP_DIR / "fallback_sets.json"
 
 DEFAULT_SETTINGS = {
-    "theme": "System",
+    "theme": "Light",
     "api_key": "",
     "base_url": "",
     "model_name": "",
@@ -24,7 +24,11 @@ def load_settings() -> dict:
     try:
         with open(SETTINGS_FILE, "r", encoding="utf-8") as file:
             data = json.load(file)
-        return {**DEFAULT_SETTINGS, **data}
+        merged = {**DEFAULT_SETTINGS, **data}
+        if merged.get("theme") == "System":
+            merged["theme"] = "Light"
+            save_settings(merged)
+        return merged
     except (json.JSONDecodeError, OSError):
         return DEFAULT_SETTINGS.copy()
 

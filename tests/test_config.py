@@ -15,7 +15,7 @@ def test_save_and_load_settings(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "SETTINGS_FILE", fake_file)
 
     initial = config.load_settings()
-    assert initial["theme"] == "System"
+    assert initial["theme"] == "Light"
 
     updated = {
         "theme": "Dark",

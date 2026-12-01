@@ -76,7 +76,9 @@ class SimulationScreen(ctk.CTkFrame):
 
     def _show_intro(self) -> None:
         self._clear()
-        box = ctk.CTkFrame(self)
+        box = ctk.CTkFrame(
+            self, fg_color=("#F8FAFC", "#2B2B2B"), border_width=1, border_color="#CBD5E1"
+        )
         box.pack(expand=True, padx=40, pady=40)
 
         ctk.CTkLabel(
@@ -99,7 +101,8 @@ class SimulationScreen(ctk.CTkFrame):
         ctk.CTkButton(
             btn_row,
             text="Kembali",
-            fg_color="gray",
+            fg_color="#64748B",
+            hover_color="#475569",
             command=lambda: self.app.show_screen("library") if self.app else None,
         ).pack(side="left", padx=8)
 
@@ -107,6 +110,8 @@ class SimulationScreen(ctk.CTkFrame):
             ctk.CTkButton(
                 btn_row,
                 text="Mulai Simulasi Sekarang",
+                fg_color="#1B4F9C",
+                hover_color="#163E7A",
                 command=self._start_exam,
             ).pack(side="left", padx=8)
 
@@ -131,25 +136,34 @@ class SimulationScreen(ctk.CTkFrame):
         self._clear()
         q = self.questions[self.current_index]
 
-        top_bar = ctk.CTkFrame(self)
+        # Bilah header kuning emas khas CBT LBI
+        top_bar = ctk.CTkFrame(self, fg_color=("#E6B800", "#3A3214"), corner_radius=6)
         top_bar.pack(fill="x", padx=16, pady=(12, 8))
 
         ctk.CTkLabel(
             top_bar,
             text=f"Soal {self.current_index + 1} dari {len(self.questions)} | Bagian: {q['section']}",
+            text_color=("#1E293B", "#F8FAFC"),
             font=ctk.CTkFont(size=14, weight="bold"),
-        ).pack(side="left", padx=12, pady=8)
+        ).pack(side="left", padx=14, pady=8)
 
         mins, secs = divmod(self.remaining_seconds, 60)
         self.timer_label = ctk.CTkLabel(
             top_bar,
             text=f"Sisa Waktu: {mins:02d}:{secs:02d}",
             font=ctk.CTkFont(size=14, weight="bold"),
-            text_color="#E67E22",
+            fg_color="#16A34A",
+            text_color="#FFFFFF",
+            corner_radius=6,
+            padx=10,
+            pady=4,
         )
-        self.timer_label.pack(side="right", padx=12, pady=8)
+        self.timer_label.pack(side="right", padx=14, pady=6)
 
-        body = ctk.CTkScrollableFrame(self)
+        # Kartu soal putih bersih
+        body = ctk.CTkScrollableFrame(
+            self, fg_color=("#FFFFFF", "#2B2B2B"), border_width=1, border_color="#CBD5E1"
+        )
         body.pack(fill="both", expand=True, padx=16, pady=8)
 
         if q["passage"]:
@@ -157,13 +171,13 @@ class SimulationScreen(ctk.CTkFrame):
                 body,
                 text="Teks Bacaan:",
                 font=ctk.CTkFont(size=13, weight="bold"),
-            ).pack(anchor="w", padx=10, pady=(6, 2))
+            ).pack(anchor="w", padx=12, pady=(8, 2))
             ctk.CTkLabel(
                 body,
                 text=q["passage"],
                 wraplength=760,
                 justify="left",
-            ).pack(anchor="w", padx=10, pady=(0, 14))
+            ).pack(anchor="w", padx=12, pady=(0, 14))
 
         ctk.CTkLabel(
             body,
@@ -171,7 +185,7 @@ class SimulationScreen(ctk.CTkFrame):
             wraplength=760,
             justify="left",
             font=ctk.CTkFont(size=15),
-        ).pack(anchor="w", padx=10, pady=(8, 12))
+        ).pack(anchor="w", padx=12, pady=(8, 12))
 
         selected_var = ctk.StringVar(value=self.user_answers.get(q["id"], ""))
         for option_key in ["A", "B", "C", "D"]:
@@ -183,7 +197,7 @@ class SimulationScreen(ctk.CTkFrame):
                 value=option_key,
                 command=lambda qid=q["id"], k=option_key: self._record_answer(qid, k),
             )
-            rb.pack(anchor="w", padx=16, pady=6)
+            rb.pack(anchor="w", padx=18, pady=6)
 
         nav_bar = ctk.CTkFrame(self, fg_color="transparent")
         nav_bar.pack(fill="x", padx=16, pady=(6, 14))
@@ -192,6 +206,8 @@ class SimulationScreen(ctk.CTkFrame):
             ctk.CTkButton(
                 nav_bar,
                 text="Sebelumnya",
+                fg_color="#1B4F9C",
+                hover_color="#163E7A",
                 command=self._prev_question,
             ).pack(side="left")
 
@@ -199,14 +215,16 @@ class SimulationScreen(ctk.CTkFrame):
             ctk.CTkButton(
                 nav_bar,
                 text="Selanjutnya",
+                fg_color="#1B4F9C",
+                hover_color="#163E7A",
                 command=self._next_question,
             ).pack(side="right")
         else:
             ctk.CTkButton(
                 nav_bar,
                 text="Selesai Ujian",
-                fg_color="#27AE60",
-                hover_color="#1E8449",
+                fg_color="#16A34A",
+                hover_color="#15803D",
                 command=self._finish_exam,
             ).pack(side="right")
 

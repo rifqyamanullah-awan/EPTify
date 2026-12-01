@@ -1,23 +1,6 @@
 """Jendela utama dan navigasi aplikasi."""
 
 import customtkinter as ctk
-
-
-def run_app() -> None:
-    """Buka jendela utama EPTify."""
-    ctk.set_appearance_mode("System")
-    ctk.set_default_color_theme("blue")
-
-    app = ctk.CTk()
-    app.title("EPTify")
-    app.geometry("640x480")
-
-    label = ctk.CTkLabel(app, text="Halo EPTify")
-    label.pack(pady=20)
-
-    app.mainloop()
-
-import customtkinter as ctk
 from eptify.config import load_settings
 
 
@@ -27,39 +10,46 @@ class EPTifyApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         settings = load_settings()
-        ctk.set_appearance_mode(settings.get("theme", "System"))
+        ctk.set_appearance_mode(settings.get("theme", "Light"))
         ctk.set_default_color_theme("blue")
 
         self.title("EPTify - Latihan Ujian EPT")
         self.geometry("1080x680")
         self.minsize(900, 580)
+        self.configure(fg_color=("#F3F4F6", "#1E1E1E"))
 
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        # Panel menu di sisi kiri
-        self.sidebar = ctk.CTkFrame(self, width=210, corner_radius=0)
+        # Panel menu di sisi kiri (nuansa biru LBI)
+        self.sidebar = ctk.CTkFrame(
+            self, width=215, corner_radius=0, fg_color=("#1B4F9C", "#162436")
+        )
         self.sidebar.grid(row=0, column=0, sticky="nsew")
         self.sidebar.grid_propagate(False)
 
         title_label = ctk.CTkLabel(
             self.sidebar,
             text="EPTify",
+            text_color="#FFFFFF",
             font=ctk.CTkFont(size=24, weight="bold"),
         )
-        title_label.pack(pady=(24, 6))
+        title_label.pack(pady=(24, 4))
 
         subtitle_label = ctk.CTkLabel(
             self.sidebar,
             text="Persiapan Tes EPT",
             font=ctk.CTkFont(size=12),
-            text_color="gray",
+            text_color="#E6B800",
         )
         subtitle_label.pack(pady=(0, 24))
 
         self.btn_library = ctk.CTkButton(
             self.sidebar,
             text="Perpustakaan",
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
+            text_color="#FFFFFF",
             command=lambda: self.show_screen("library"),
         )
         self.btn_library.pack(pady=6, padx=16, fill="x")
@@ -67,6 +57,9 @@ class EPTifyApp(ctk.CTk):
         self.btn_importer = ctk.CTkButton(
             self.sidebar,
             text="Impor Soal",
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
+            text_color="#FFFFFF",
             command=lambda: self.show_screen("importer"),
         )
         self.btn_importer.pack(pady=6, padx=16, fill="x")
@@ -74,12 +67,17 @@ class EPTifyApp(ctk.CTk):
         self.btn_settings = ctk.CTkButton(
             self.sidebar,
             text="Pengaturan",
+            fg_color="#2563EB",
+            hover_color="#1D4ED8",
+            text_color="#FFFFFF",
             command=lambda: self.show_screen("settings"),
         )
         self.btn_settings.pack(pady=6, padx=16, fill="x")
 
-        # Area konten utama di sisi kanan
-        self.content_area = ctk.CTkFrame(self, corner_radius=8)
+        # Area konten utama di sisi kanan (latar putih bersih)
+        self.content_area = ctk.CTkFrame(
+            self, corner_radius=10, fg_color=("#FFFFFF", "#242424")
+        )
         self.content_area.grid(row=0, column=1, sticky="nsew", padx=16, pady=16)
         self.current_screen = None
 
