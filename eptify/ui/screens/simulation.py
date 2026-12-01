@@ -1,8 +1,14 @@
 import customtkinter as ctk
 
+EPT_SECTION_RULES = [
+    ("structure_written_expression", "Structure and Written Expression", 40, 25 * 60),
+    ("reading", "Reading", 50, 55 * 60),
+    ("listening", "Listening", 50, 35 * 60),
+]
+
 
 def _extract_questions(doc: dict) -> list:
-    """Mengumpulkan daftar soal secara berurutan dari dokumen JSON."""
+    """Mengumpulkan daftar soal dari dokumen JSON."""
     questions = []
     for section in doc.get("sections", []):
         sec_type = section.get("type", "umum")
@@ -28,7 +34,7 @@ def _extract_questions(doc: dict) -> list:
 
             questions.append(
                 {
-                    "id": item.get("id", f"q_{len(questions)+1}"),
+                    "id": item.get("id", f"q_{len(questions) + 1}"),
                     "section": sec_type,
                     "passage": passage_text,
                     "prompt": stem,
@@ -42,7 +48,7 @@ def _extract_questions(doc: dict) -> list:
             for item in part.get("items", []):
                 questions.append(
                     {
-                        "id": item.get("id", f"q_{len(questions)+1}"),
+                        "id": item.get("id", f"q_{len(questions) + 1}"),
                         "section": sec_type,
                         "passage": "",
                         "prompt": item.get("question", ""),
@@ -54,18 +60,51 @@ def _extract_questions(doc: dict) -> list:
     return questions
 
 
+def check_ept_standard(doc: dict) -> tuple[bool, list[str]]:
+    """Memeriksa apakah jumlah soal per bagian memenuhi standar EPT."""
+    questions = _extract_questions(doc)
+    counts = {}
+    for q in questions:
+        sec = q["section"]
+        counts[sec] = counts.get(sec, 0) + 1
+
+    mismatches = []
+    for sec_key, sec_label, expected_count, _duration in EPT_SECTION_RULES:
+        actual = counts.get(sec_key, 0)
+        if actual != expected_count:
+            mismatches.append(f"{sec_label}: {actual} soal, standar {expected_count} soal")
+
+    return len(mismatches) == 0, mismatches
+
+
 class SimulationScreen(ctk.CTkFrame):
-    """Layar mode simulasi dengan pewaktu mundur dan tanpa umpan balik langsung."""
+    """Layar mode simulasi standar EPT dengan pewaktu per bagian dan tanpa kembali."""
 
     def __init__(self, master, app=None, question_set=None):
         super().__init__(master, fg_color="transparent")
         self.app = app
         self.question_set = question_set or {}
         self.doc = self.question_set.get("document", {})
-        self.questions = _extract_questions(self.doc)
-        self.current_index = 0
+        self.is_standard, self.mismatches = check_ept_standard(self.doc)
+
+        all_questions = _extract_questions(self.doc)
+        self.section_queues = []
+        for sec_key, sec_label, _expected, duration in EPT_SECTION_RULES:
+            sec_items = [q for q in all_questions if q["section"] == sec_key]
+            if sec_items:
+                self.section_queues.append(
+                    {
+                        "key": sec_key,
+                        "label": sec_label,
+                        "duration": duration,
+                        "questions": sec_items,
+                    }
+                )
+
+        self.section_index = 0
+        self.question_index = 0
         self.user_answers = {}
-        self.remaining_seconds = max(len(self.questions) * 60, 120)
+        self.remaining_seconds = 0
         self.timer_running = False
 
         self._show_intro()
@@ -83,15 +122,50 @@ class SimulationScreen(ctk.CTkFrame):
 
         ctk.CTkLabel(
             box,
-            text=f"Simulasi Ujian: {self.question_set.get('title', 'EPT')}",
+            text=f"Simulasi Ujian EPT: {self.question_set.get('title', 'EPT')}",
             font=ctk.CTkFont(size=20, weight="bold"),
         ).pack(padx=30, pady=(24, 10))
 
+        if not self.is_standard:
+            detail = "\n".join(f"- {item}" for item in self.mismatches)
+            warning_text = (
+                "Set soal ini tidak memenuhi standar jumlah soal simulasi EPT:\n"
+                f"{detail}\n\n"
+                "Silakan gunakan Mode Latihan untuk mengerjakan set soal ini."
+            )
+            ctk.CTkLabel(
+                box, text=warning_text, justify="left", text_color="#DC2626"
+            ).pack(padx=30, pady=12)
+
+            btn_row = ctk.CTkFrame(box, fg_color="transparent")
+            btn_row.pack(pady=(12, 24))
+
+            ctk.CTkButton(
+                btn_row,
+                text="Kembali ke Perpustakaan",
+                fg_color="#64748B",
+                command=lambda: self.app.show_screen("library") if self.app else None,
+            ).pack(side="left", padx=8)
+
+            ctk.CTkButton(
+                btn_row,
+                text="Buka Mode Latihan",
+                fg_color="#1B4F9C",
+                command=lambda: self.app.show_screen(
+                    "practice", question_set=self.question_set
+                )
+                if self.app
+                else None,
+            ).pack(side="left", padx=8)
+            return
+
         info_text = (
-            f"Jumlah soal: {len(self.questions)} butir\n"
-            f"Batas waktu: {self.remaining_seconds // 60} menit\n"
-            "Urutan pengerjaan: Structure dan Written Expression, Reading, lalu Listening.\n"
-            "Kunci jawaban dan pembahasan baru akan ditampilkan setelah ujian selesai."
+            "Aturan Simulasi Standar EPT:\n"
+            "1. Structure and Written Expression: 40 soal - waktu 25 menit\n"
+            "2. Reading: 50 soal - waktu 55 menit\n"
+            "3. Listening: 50 soal - waktu 35 menit\n\n"
+            "Perhatian: Waktu berjalan mundur per bagian dan otomatis berpindah ke bagian\n"
+            "berikutnya saat waktu habis. Anda tidak dapat kembali ke soal atau bagian sebelumnya."
         )
         ctk.CTkLabel(box, text=info_text, justify="left").pack(padx=30, pady=12)
 
@@ -106,43 +180,60 @@ class SimulationScreen(ctk.CTkFrame):
             command=lambda: self.app.show_screen("library") if self.app else None,
         ).pack(side="left", padx=8)
 
-        if self.questions:
-            ctk.CTkButton(
-                btn_row,
-                text="Mulai Simulasi Sekarang",
-                fg_color="#1B4F9C",
-                hover_color="#163E7A",
-                command=self._start_exam,
-            ).pack(side="left", padx=8)
+        ctk.CTkButton(
+            btn_row,
+            text="Mulai Simulasi Sekarang",
+            fg_color="#1B4F9C",
+            hover_color="#163E7A",
+            command=self._start_exam,
+        ).pack(side="left", padx=8)
 
     def _start_exam(self) -> None:
+        self.section_index = 0
+        self.question_index = 0
+        self.remaining_seconds = self.section_queues[0]["duration"]
         self.timer_running = True
         self._render_question()
         self._tick()
+
+    def _advance_section(self) -> None:
+        if self.section_index + 1 < len(self.section_queues):
+            self.section_index += 1
+            self.question_index = 0
+            self.remaining_seconds = self.section_queues[self.section_index]["duration"]
+            self._render_question()
+        else:
+            self._finish_exam()
 
     def _tick(self) -> None:
         if not self.timer_running or not self.winfo_exists():
             return
         if self.remaining_seconds <= 0:
-            self._finish_exam()
+            self._advance_section()
+            if self.timer_running:
+                self.after(1000, self._tick)
             return
         self.remaining_seconds -= 1
         mins, secs = divmod(self.remaining_seconds, 60)
         if hasattr(self, "timer_label") and self.timer_label.winfo_exists():
-            self.timer_label.configure(text=f"Sisa Waktu: {mins:02d}:{secs:02d}")
+            self.timer_label.configure(text=f"Sisa Waktu Bagian: {mins:02d}:{secs:02d}")
         self.after(1000, self._tick)
 
     def _render_question(self) -> None:
         self._clear()
-        q = self.questions[self.current_index]
+        current_sec = self.section_queues[self.section_index]
+        sec_questions = current_sec["questions"]
+        q = sec_questions[self.question_index]
 
-        # Bilah header kuning emas khas CBT LBI
         top_bar = ctk.CTkFrame(self, fg_color=("#E6B800", "#3A3214"), corner_radius=6)
         top_bar.pack(fill="x", padx=16, pady=(12, 8))
 
         ctk.CTkLabel(
             top_bar,
-            text=f"Soal {self.current_index + 1} dari {len(self.questions)} | Bagian: {q['section']}",
+            text=(
+                f"Bagian {self.section_index + 1}/{len(self.section_queues)}: "
+                f"{current_sec['label']} | Soal {self.question_index + 1} dari {len(sec_questions)}"
+            ),
             text_color=("#1E293B", "#F8FAFC"),
             font=ctk.CTkFont(size=14, weight="bold"),
         ).pack(side="left", padx=14, pady=8)
@@ -150,7 +241,7 @@ class SimulationScreen(ctk.CTkFrame):
         mins, secs = divmod(self.remaining_seconds, 60)
         self.timer_label = ctk.CTkLabel(
             top_bar,
-            text=f"Sisa Waktu: {mins:02d}:{secs:02d}",
+            text=f"Sisa Waktu Bagian: {mins:02d}:{secs:02d}",
             font=ctk.CTkFont(size=14, weight="bold"),
             fg_color="#16A34A",
             text_color="#FFFFFF",
@@ -160,7 +251,6 @@ class SimulationScreen(ctk.CTkFrame):
         )
         self.timer_label.pack(side="right", padx=14, pady=6)
 
-        # Kartu soal putih bersih
         body = ctk.CTkScrollableFrame(
             self, fg_color=("#FFFFFF", "#2B2B2B"), border_width=1, border_color="#CBD5E1"
         )
@@ -202,22 +292,24 @@ class SimulationScreen(ctk.CTkFrame):
         nav_bar = ctk.CTkFrame(self, fg_color="transparent")
         nav_bar.pack(fill="x", padx=16, pady=(6, 14))
 
-        if self.current_index > 0:
-            ctk.CTkButton(
-                nav_bar,
-                text="Sebelumnya",
-                fg_color="#1B4F9C",
-                hover_color="#163E7A",
-                command=self._prev_question,
-            ).pack(side="left")
+        is_last_in_section = self.question_index == len(sec_questions) - 1
+        is_last_section = self.section_index == len(self.section_queues) - 1
 
-        if self.current_index < len(self.questions) - 1:
+        if not is_last_in_section:
             ctk.CTkButton(
                 nav_bar,
-                text="Selanjutnya",
+                text="Soal Selanjutnya",
                 fg_color="#1B4F9C",
                 hover_color="#163E7A",
                 command=self._next_question,
+            ).pack(side="right")
+        elif not is_last_section:
+            ctk.CTkButton(
+                nav_bar,
+                text="Lanjut ke Bagian Berikutnya",
+                fg_color="#D97706",
+                hover_color="#B45309",
+                command=self._advance_section,
             ).pack(side="right")
         else:
             ctk.CTkButton(
@@ -231,12 +323,8 @@ class SimulationScreen(ctk.CTkFrame):
     def _record_answer(self, question_id: str, choice: str) -> None:
         self.user_answers[question_id] = choice
 
-    def _prev_question(self) -> None:
-        self.current_index -= 1
-        self._render_question()
-
     def _next_question(self) -> None:
-        self.current_index += 1
+        self.question_index += 1
         self._render_question()
 
     def _finish_exam(self) -> None:

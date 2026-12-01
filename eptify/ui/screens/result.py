@@ -1,5 +1,6 @@
 """Layar hasil percobaan."""
 import customtkinter as ctk
+
 from eptify.ui.screens.simulation import _extract_questions
 
 

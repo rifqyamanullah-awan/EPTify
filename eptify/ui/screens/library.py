@@ -1,14 +1,16 @@
-"""Layar perpustakaan set soal."""
 import json
 from pathlib import Path
+
 import customtkinter as ctk
+
 from eptify.config import FALLBACK_SETS_FILE
+from eptify.ui.screens.simulation import check_ept_standard
 
 
 def _load_all_sets() -> list:
     """Mengambil daftar set soal dari repository Peran A atau cadangan lokal."""
     try:
-        from eptify.storage.repository import list_question_sets, get_question_set
+        from eptify.storage.repository import get_question_set, list_question_sets
         summaries = list_question_sets()
         results = []
         for item in summaries:
@@ -63,7 +65,7 @@ def _delete_set_by_id(set_id: str) -> None:
 
 
 class LibraryScreen(ctk.CTkFrame):
-    """Layar Perpustakaan untuk melihat, memulai, atau menghapus set soal."""
+    """Layar Perpustakaan untuk melihat, memulai latihan/simulasi, atau menghapus set soal."""
 
     def __init__(self, master, app=None):
         super().__init__(master, fg_color="transparent")
@@ -81,6 +83,8 @@ class LibraryScreen(ctk.CTkFrame):
         ctk.CTkButton(
             header,
             text="Impor Soal Baru",
+            fg_color="#1B4F9C",
+            hover_color="#163E7A",
             command=lambda: self.app.show_screen("importer") if self.app else None,
         ).pack(side="right")
 
@@ -104,6 +108,14 @@ class LibraryScreen(ctk.CTkFrame):
             return
 
         for qset in question_sets:
+            doc = qset.get("document", {})
+            is_standard, _mismatches = check_ept_standard(doc)
+            mode_label = (
+                "Standar EPT - Latihan & Simulasi"
+                if is_standard
+                else "Non-Standar EPT - Khusus Mode Latihan"
+            )
+
             card = ctk.CTkFrame(self.list_container)
             card.pack(fill="x", pady=6, padx=4)
 
@@ -118,7 +130,7 @@ class LibraryScreen(ctk.CTkFrame):
 
             ctk.CTkLabel(
                 info,
-                text=f"Sumber: {qset.get('origin', '-')}",
+                text=f"Sumber: {qset.get('origin', '-')} | {mode_label}",
                 font=ctk.CTkFont(size=12),
                 text_color="gray",
             ).pack(anchor="w")
@@ -128,19 +140,35 @@ class LibraryScreen(ctk.CTkFrame):
 
             ctk.CTkButton(
                 btn_group,
-                text="Mulai Simulasi",
-                width=120,
-                command=lambda s=qset: self._start_simulation(s),
+                text="Mulai Latihan",
+                width=115,
+                fg_color="#16A34A",
+                hover_color="#15803D",
+                command=lambda s=qset: self._start_practice(s),
             ).pack(side="left", padx=4)
+
+            if is_standard:
+                ctk.CTkButton(
+                    btn_group,
+                    text="Mulai Simulasi",
+                    width=115,
+                    fg_color="#1B4F9C",
+                    hover_color="#163E7A",
+                    command=lambda s=qset: self._start_simulation(s),
+                ).pack(side="left", padx=4)
 
             ctk.CTkButton(
                 btn_group,
                 text="Hapus",
-                width=80,
+                width=75,
                 fg_color="#C0392B",
                 hover_color="#922B21",
                 command=lambda sid=qset["id"]: self._delete_set(sid),
             ).pack(side="left", padx=4)
+
+    def _start_practice(self, question_set: dict) -> None:
+        if self.app:
+            self.app.show_screen("practice", question_set=question_set)
 
     def _start_simulation(self, question_set: dict) -> None:
         if self.app:

@@ -1,5 +1,6 @@
 """Layar pengaturan aplikasi."""
 import customtkinter as ctk
+
 from eptify.config import load_settings, save_settings
 
 
