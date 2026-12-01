@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "kind": "open_license",
+  "title": "Mock data",
+  "source": {
+    "origin": "own"
+  },
+  "sections": [
+    {
+      "type": "structure_written_expression",
+      "items": [
+        {
+          "id": "s1",
+          "format": "structure",
+          "stem": "Wai Lin in Tomorrow Never Dies and Evelyn Wang in Everything Everywhere All At Once ___ of Michelle Yeoh's famous roles.",
+          "choices": {
+            "A": "they are two",
+            "B": "two of them are",
+            "C": "two of them",
+            "D": "are two"
+          },
+          "answer": "D",
+          "explanation": "Bagian awal kalimat “Wai Lin in Tomorrow Never Dies and Evelyn Wang in Everything Everywhere All At Once” adalah subjek, sehingga kalimat tersebut belum memiliki predikat. Karena subjek tersebut lebih dari satu atau plural, predikat yang benar adalah are. Pilihan A, B, dan C tidak tepat karena memiliki kata ganti sebagai subjek yang tidak dibutuhkan dalam kalimat tersebut. Jadi, jawaban yang tepat adalah D “are two” sehingga membentuk kalimat bermakna, “Wai Lin dalam Tomorrow Never Dies dan Evelyn Wang in Everything Everywhere All At Once adalah dua dari peran terkenal Michelle Yeoh.”"
+        },
+        {
+          "id": "w1",
+          "format": "written_expression",
+          "segments": [
+            { "text": "The " },
+            { "text": "sound", "key": "A" },
+            { "text": " of a number of " },
+            { "text": "different", "key": "B" },
+            { "text": " notes played " },
+            { "text": "simultaneous", "key": "C" },
+            { "text": " creates " },
+            { "text": "harmony", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "C",
+          "explanation": "Dalam kalimat tersebut terdapat kata played sebelum simultaneous. Kata played merupakan kata kerja (verb) dan membutuhkan keterangan untuk menerangkan kata yang menerangkan kata kerja (adverb). Simultaneous adalah kata sifat (adjective), jadi tidak tepat. Kata yang tepat adalah simultaneously, sehingga selutuh kalimat bermakna, “Bunyi sejumlah nada berbeda yang dimainkan secara bersamaan menciptakan harmoni.”"
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "passages": [
+        {
+          "id": "p1",
+          "title": "Cause of Stress",
+          "paragraphs": [
+            [
+              "Do you know what leads you to feel stress? Odds are that at least one cause",
+              "(and probably more than one) entered your mind. But if I were to ask you about",
+              "the stress that the people in your social world feel, would it occur to you as a",
+              "factor in your own stress? Perhaps it would, depending on your circumstances.",
+              "But probably not. And yet, this is exactly what a group of researchers decided to",
+              "investigate. They cited research that stress is conveyed between two people or",
+              "among a more limited group of folks."
+            ],
+            [
+              "In this longitudinal study, they tracked the stress of a large group of",
+              "graduate students over the course of six months. The investigators measured",
+              "various aspects of people's lives, including their degree of stress along with",
+              "three different personality attributes. Specifically, they asked about people's",
+              "neuroticism (a tendency to feel more upset and have more fluctuations in how",
+              "they feel), their conscientiousness (an inclination to engage in self-control",
+              "and careful consideration, and to think ahead and come up with solutions to",
+              "problems), and their locus of control (how much someone views themselves or",
+              "events around them as determining the result of a situation)."
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "passage_id": "p1",
+          "question": "What is the main topic of the passage?",
+          "choices": {
+            "A": "The cause of stress",
+            "B": "The impact of stress",
+            "C": "Problems caused by stress",
+            "D": "The definition of stress"
+          },
+          "answer": "A",
+          "explanation": "Setiap paragraf membahas tentang stres. Dalam paragraaf pertama diawali dengan “Do you know what leads you to feel stress?”(Apakah Anda tahu apakah yang menyebabkan stress?) yang mengindikasikan topik yang akan dibahas dalam teks. Dilanjutkan dengan adanya penelitian untuk mencari penyebab dari stress yang dibahas di paragraf 2, “they tracked the stress of a large group of graduate students over the course of six months” dan paragrafparagraf berikutnya. Ini menunjukkan bahwa topik utama teks tersebut adalah penyebab dari stress. Jadi, jawaban yang tepat adalah A “The caused of stress.”"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "parts": [
+        {
+          "format": "short_conversation",
+          "scripts": [
+            {
+              "id": "ls1",
+              "audio": "ls1_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "I got a great deal for this book at the book fair."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Indeed you were. I believe this one has been out of print for years."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l1",
+              "script_id": "ls1",
+              "question_audio": "l1_question.mp3",
+              "question": "What does the man mean?",
+              "choices": {
+                "A": "It is rare for a book to be printed",
+                "B": "He's been looking for the book for years",
+                "C": "The book was written many years ago",
+                "D": "The book is no longer in most stores"
+              },
+              "answer": "D",
+              "explanation": "Si wanita mengatakan bahwa ia mendapat sebuah buku dengan harga murah di sebuah pameran buku. Si pria menanggapi dengan memberitahu bahwa si wanita beruntung karena buku tersebut sudah tidak diproduksi selama bertahun-tahun (I believe this one has been out of print for years). Jawaban yang tepat adalah D “The book is no longer in most stores.”"
+            }
+          ]
+        },
+        {
+          "format": "long_conversation",
+          "scripts": [
+            {
+              "id": "ls2",
+              "audio": "ls2_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "Excuse me. Could you tell me what the Homestay Program in the brochure is?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "The Homestay Program is designed to promote friendship and language learning. We try to provide the opportunity for cultural exchange between local and international students who attend the university. Local people open their homes to students so that they may experience an exchange of friendship across cultures. Many friendships that last a lifetime have developed from these stays."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I see. What kind of families do you choose for the hosts?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "All kinds of families participate in this Homestay Program. There are single people with or without children, as well as couples with or without children."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Do the hosts know this program well?"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l2",
+              "script_id": "ls2",
+              "question_audio": "l2_question.mp3",
+              "question": "What is the Homestay Program designed for?",
+              "choices": {
+                "A": "To promote friendship and language learning",
+                "B": "To provide a place to stay for students",
+                "C": "To help students find a job",
+                "D": "To give students a chance to travel"
+              },
+              "answer": "A",
+              "explanation": "Dalam percakapan tersebut, si wanita menjelaskan bahwa Homestay Program dirancang untuk mempromosikan persahabatan dan pembelajaran bahasa. Jadi, jawaban yang tepat adalah A “To promote friendship and language learning.”"
+            }
+          ]
+        },
+        {
+          "format": "talk",
+          "scripts": [
+            {
+              "id": "ls3",
+              "audio": "ls3_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "Monolog script here"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l3",
+              "script_id": "ls3",
+              "question_audio": "l3_question.mp3",
+              "question": "What is the main topic of the monolog?",
+              "choices": {
+                "A": "The importance of learning a new language",
+                "B": "The benefits of cultural exchange programs",
+                "C": "The challenges of living in a foreign country",
+                "D": "The advantages of homestay programs"
+              },
+              "answer": "B",
+              "explanation": "Dalam monolog tersebut, pembicara membahas tentang manfaat dari program pertukaran budaya. Jadi, jawaban yang tepat adalah B “The benefits of cultural exchange programs.”"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
