@@ -1,1 +1,0 @@
-"""Perhitungan skor percobaan."""

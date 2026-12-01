@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "kind": "question_set",
+  "title": "Mock data",
+  "source": {
+    "origin": "open_license"
+  },
+  "sections": [
+    {
+      "type": "structure_written_expression",
+      "items": [
+        {
+          "id": "s1",
+          "format": "structure",
+          "stem": "Wai Lin in Tomorrow Never Dies and Evelyn Wang in Everything Everywhere All At Once ____ of Michelle Yeoh's famous roles.",
+          "choices": {
+            "A": "they are two",
+            "B": "two of them are",
+            "C": "two of them",
+            "D": "are two"
+          },
+          "answer": "D",
+          "explanation": "Bagian awal kalimat “Wai Lin in Tomorrow Never Dies and Evelyn Wang in Everything Everywhere All At Once” adalah subjek, sehingga kalimat tersebut belum memiliki predikat. Karena subjek tersebut lebih dari satu atau plural, predikat yang benar adalah are. Pilihan A, B, dan C tidak tepat karena memiliki kata ganti sebagai subjek yang tidak dibutuhkan dalam kalimat tersebut. Jadi, jawaban yang tepat adalah D “are two” sehingga membentuk kalimat bermakna, “Wai Lin dalam Tomorrow Never Dies dan Evelyn Wang in Everything Everywhere All At Once adalah dua dari peran terkenal Michelle Yeoh.”"
+        },
+        {
+          "id": "w1",
+          "format": "written_expression",
+          "segments": [
+            {"text": "The "},
+            {"text": "sound", "key": "A"},
+            {"text": " of a number of "},
+            {"text": "different", "key": "B"},
+            {"text": " notes played "},
+            {"text": "simultaneous", "key": "C"},
+            {"text": " creates "},
+            {"text": "harmony", "key": "D"},
+            {"text": "."}
+          ],
+          "answer": "C",
+          "explanation": "Dalam kalimat tersebut terdapat kata played sebelum simultaneous. Kata played merupakan kata kerja (verb) dan membutuhkan keterangan untuk menerangkan kata yang menerangkan kata kerja (adverb). Simultaneous adalah kata sifat (adjective), jadi tidak tepat. Kata yang tepat adalah simultaneously, sehingga selutuh kalimat bermakna, “Bunyi sejumlah nada berbeda yang dimainkan secara bersamaan menciptakan harmoni.”"
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "passages": [
+        {
+          "id": "p1",
+          "title": "Cause of Stress",
+          "paragraphs": [
+            [
+              "Do you know what leads you to feel stress? Odds are that at least one cause",
+              "(and probably more than one) entered your mind. But if I were to ask you about",
+              "the stress that the people in your social world feel, would it occur to you as a",
+              "factor in your own stress? Perhaps it would, depending on your circumstances.",
+              "But probably not. And yet, this is exactly what a group of researchers decided to",
+              "investigate. They cited research that stress is conveyed between two people or",
+              "among a more limited group of folks."
+            ],
+            [
+              "In this longitudinal study, they tracked the stress of a large group of",
+              "graduate students over the course of six months. The investigators measured",
+              "various aspects of people's lives, including their degree of stress along with",
+              "three different personality attributes. Specifically, they asked about people's",
+              "neuroticism (a tendency to feel more upset and have more fluctuations in how",
+              "they feel), their conscientiousness (an inclination to engage in self-control",
+              "and careful consideration, and to think ahead and come up with solutions to",
+              "problems), and their locus of control (how much someone views themselves or",
+              "events around them as determining the result of a situation)."
+            ],
+            [
+              "The researchers found that the stress an individual experienced was",
+              "connected to the extent of stress in their social world, and that certain factors",
+              "appeared to play a role. First, they found that a person's stress was more apt to",
+              "fall in line with the stress of those in their social sphere when the stress among",
+              "the people in that sphere was comparable (as opposed to more diverse).",
+              "Second, they found that there was a weaker tie between a person's stress and",
+              "the magnitude of stress in their social life if that person had a less neuroticism,",
+              "more conscientiousness, and an internal locus of control."
+            ],
+            [
+              "Although the research team noted that it's not entirely clear why the stress",
+              "in a person's social world is linked to their own stress, they highlighted two",
+              "possibilities. One is that humans tend to draw from others' reactions to try to",
+              "grasp a situation better. Another is that we tend to observe how other people",
+              "are responding to help us calibrate the most suitable way of reacting so we",
+              "can socially fit in. As the researchers rightly pointed out, the study merits being",
+              "repeated to understand whether the results apply to different groups of people,",
+              "such as individuals who are older (the average age in this study was 28)."
+            ],
+            [
+              "Despite the lingering questions this study couldn't address, the researchers",
+              "noted that people who feel more stress are likely to connect with others who",
+              "have the same stress level, and then they feel more stress as they socially engage",
+              "with those who are also feeling a lot of stress. Accordingly, the research team",
+              "mentioned the potential value of future programs that could help people learn",
+              "new coping strategies to reduce the odds of stress being transferred, as well as",
+              "programs that could enable people with different stress levels to connect."
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "passage_id": "p1",
+          "question": "What is the main topic of the passage?",
+          "choices": {
+            "A": "The cause of stress",
+            "B": "The impact of stress",
+            "C": "Problems caused by stress",
+            "D": "The definition of stress"
+          },
+          "answer": "A",
+          "explanation": "Setiap paragraf membahas tentang stres. Dalam paragraf pertama diawali dengan “Do you know what leads you to feel stress?”(Apakah Anda tahu apakah yang menyebabkan stress?) yang mengindikasikan topik yang akan dibahas dalam teks. Dilanjutkan dengan adanya penelitian untuk mencari penyebab dari stress yang dibahas di paragraf 2, “they tracked the stress of a large group of graduate students over the course of six months” dan paragrafparagraf berikutnya. Ini menunjukkan bahwa topik utama teks tersebut adalah penyebab dari stress. Jadi, jawaban yang tepat adalah A “The caused of stress.”"
+        },
+        {
+          "id": "r2",
+          "passage_id": "p1",
+          "question": "It is implied in paragraph 2 that…",
+          "choices": {
+            "A": "The research was conducted in a short time",
+            "B": "Only graduate students experience stress",
+            "C": "Stress is aligned with the social environment",
+            "D": "A large group tends to bring along stress"
+          },
+          "answer": "C",
+          "explanation": "Dalam paragraf kedua disebutkan, “they found that a person's stress was more apt to fall in line with the stress of those in their social sphere” (mereka menemukan bahwa stres pada seseorang lebih cenderung sejalan dengan stress orang-orang di lingkungan sosial mereka). Ini berarti stres berhubungan dengan lingkungan sosial seseorang. Jadi, jawaban yang tepat adalah C “Stress is aligned with social encvironment.”"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "parts": [
+        {
+          "format": "short_conversation",
+          "scripts": [
+            {
+              "id": "ls1",
+              "audio": "ls1_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "I got a great deal for this book at the book fair."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Indeed you were. I believe this one has been out of print for years."
+                }
+              ]
+            },
+            {
+              "id": "ls2",
+              "audio": "ls2_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "How was your meeting with the manager?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Well, let's say I've had worse."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l1",
+              "script_id": "ls1",
+              "question_audio": "l1_question.mp3",
+              "question": "What does the man mean?",
+              "choices": {
+                "A": "It is rare for a book to be printed",
+                "B": "He's been looking for the book for years",
+                "C": "The book was written many years ago",
+                "D": "The book is no longer in most stores"
+              },
+              "answer": "D",
+              "explanation": "Si wanita mengatakan bahwa ia mendapat sebuah buku dengan harga murah di sebuah pameran buku. Si pria menanggapi dengan memberitahu bahwa si wanita beruntung karena buku tersebut sudah tidak diproduksi selama bertahun-tahun (I believe this one has been out of print for years). Jawaban yang tepat adalah D “The book is no longer in most stores.”"
+            },
+            {
+              "id": "l2",
+              "script_id": "ls2",
+              "question_audio": "l2_question.mp3",
+              "question": "What does the woman mean?",
+              "choices": {
+                "A": "It was a bad day for a meeting",
+                "B": "The meeting was not too bad",
+                "C": "It was her worst meeting ever",
+                "D": "The manager didn't come to the meeting"
+              },
+              "answer": "B",
+              "explanation": "Si pria menanyakan tentang pertemuan si wanita dengan manajer. Si wanita menjawab dengan “Well, let's say I've had worse” yang bermakna pertemuan atau meeting dengan manajer tersebut berakhir buruk, tapi tidak parah. Jadi, jawaban yang tepat adalah B “The meeting was not too bad.”"
+            }
+          ]
+        },
+        {
+          "format": "long_conversation",
+          "scripts": [
+            {
+              "id": "ls3",
+              "audio": "ls3_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "Excuse me. Could you tell me what the Homestay Program in the brochure is?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "The Homestay Program is designed to promote friendship and language learning. We try to provide the opportunity for cultural exchange between local and international students who attend the university. Local people open their homes to students so that they may experience an exchange of friendship across cultures. Many friendships that last a lifetime have developed from these stays."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I see. What kind of families do you choose for the hosts?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "All kinds of families participate in this Homestay Program. There are single people with or without children, as well as couples with or without children."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Do the hosts know this program well?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Yes. The homestay coordinator has visited each family and provided information on the program and explained the responsibilities of the host. They look for people who are kind and friendly and enjoy meeting students from other countries. They make sure the hosts understand that this program is not designed for their financial gain."
+                },
+                {
+                  "speaker": "man",
+                  "text": "It sounds good. Is there anything that the student should be aware of?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "The student must be willing to communicate with the hosts to establish a good relationship with them. Communication will require patience and effort because cultural and language differences sometimes create misunderstandings and confusion. So, you must be willing to interact and understand the bigger picture."
+                },
+                {
+                  "speaker": "man",
+                  "text": "That's great. I think it is expected since I, for one, need guidance in understanding things regarding this country. I would be happy to find people whom I can ask about schools and the culture of this country"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "That's good. I think the programme suits you."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I would like to apply for it, Miss…?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Hayes, please."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Miss Hayes. I'm Austin Park from Korea."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Nice to meet you, Mr. Park. You can go to the Homestay Office to fill in some forms.I hope your experience will be a positive one."
+                }
+              ]
+            },
+            {
+              "id": "ls4",
+              "audio": "ls4_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "Hi, Susan. How are you getting on with your English studies?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "It's hard. I have been in England for a year, but when people talk, I keep going blank and can't register what they say."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Don't worry. You have to be patient and practice English more."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "It's very strange, you know, my son, Eric, is only four, but he seems to learn English much more quickly than I do. Why is it easy for young children to learn a language?"
+                },
+                {
+                  "speaker": "man",
+                  "text": "I think part of the answer is that children are learning new things all the time. Their brains are still developing, so it makes their brains more flexible for learning."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "I agree with you. We, adults, need to learn new things as well, especially when we settle in a foreign country. But it takes us a long time to get used to a new life than young children."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Yes. Another part of the answer is that older people are more fixed in their ways of living. It is not easy for adults to change from one language to another because we have been hearing and talking in one language for a long time. However, children are not used to that."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Yeah. A child's mind is free in his ways. He is free to hear sounds as they are and make them as he hears them. He is free to put new words together and speaks a new language."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I think that is why they learn things so fast. They are more focused and have less expectation of what they should be heard."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "That's true. I have had this kind of problem months ago. I was asking the way to the station to someone, and I couldn't recognize the difference between “light” and “right.” I thought I was supposed to go right when I should turn at the light. It took me two hours to get to the station."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I'm sorry to hear that. You know, practice makes everything perfect. You can try to talk with others who use the language well. Also, it takes time to learn a language as an adult. Don't beat yourself up for past mistakes."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Thank you. I will take that in mind."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l3",
+              "script_id": "ls3",
+              "question_audio": "l3_question.mp3",
+              "question": "What is the Homestay Program designed for?",
+              "choices": {
+                "A": "To promote friendship and language learning",
+                "B": "To provide a place to stay for students",
+                "C": "To help students find a job",
+                "D": "To give students a chance to travel"
+              },
+              "answer": "A",
+              "explanation": "Dalam percakapan tersebut, si wanita menjelaskan bahwa Homestay Program dirancang untuk mempromosikan persahabatan dan pembelajaran bahasa. Jadi, jawaban yang tepat adalah A “To promote friendship and language learning.”"
+            },
+            {
+              "id": "l4",
+              "script_id": "ls4",
+              "question_audio": "l4_question.mp3",
+              "question": "Why do young children learn languages more quickly than adults?",
+              "choices": {
+                "A": "Because they are more focused and have less expectation of what they should be heard.",
+                "B": "Because their brains are still developing and more flexible for learning.",
+                "C": "Because they are not used to one language for a long time.",
+                "D": "All of the above."
+              },
+              "answer": "D",
+              "explanation": "Dalam percakapan tersebut, si pria menjelaskan bahwa anak-anak belajar bahasa lebih cepat karena otak mereka masih berkembang dan lebih fleksibel untuk belajar, mereka tidak terbiasa dengan satu bahasa untuk waktu yang lama, dan mereka lebih fokus serta memiliki harapan yang lebih sedikit tentang apa yang harus mereka dengar. Jadi, jawaban yang tepat adalah D “All of the above.”"
+            }
+          ]
+        },
+        {
+          "format": "talk",
+          "scripts": [
+            {
+              "id": "ls5",
+              "audio": "ls5_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "Monolog script here"
+                }
+              ]
+            },
+            {
+              "id": "ls6",
+              "audio": "ls6_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "Monolog script here"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l5",
+              "script_id": "ls5",
+              "question_audio": "l5_question.mp3",
+              "question": "What is the main topic of the monolog?",
+              "choices": {
+                "A": "The importance of learning a new language",
+                "B": "The benefits of cultural exchange programs",
+                "C": "The challenges of living in a foreign country",
+                "D": "The advantages of homestay programs"
+              },
+              "answer": "B",
+              "explanation": "Dalam monolog tersebut, pembicara membahas tentang manfaat dari program pertukaran budaya. Jadi, jawaban yang tepat adalah B “The benefits of cultural exchange programs.”"
+            },
+            {
+              "id": "l6",
+              "script_id": "ls6",
+              "question_audio": "l6_question.mp3",
+              "question": "What advice does the speaker give to students participating in the Homestay Program?",
+              "choices": {
+                "A": "To be patient and practice English more",
+                "B": "To communicate with hosts and establish a good relationship",
+                "C": "To understand the bigger picture and be willing to interact",
+                "D": "All of the above"
+              },
+              "answer": "D",
+              "explanation": "Dalam monolog tersebut, pembicara memberikan saran kepada siswa yang berpartisipasi dalam Homestay Program untuk bersabar dan berlatih bahasa Inggris lebih banyak, berkomunikasi dengan tuan rumah dan membangun hubungan yang baik, serta memahami gambaran yang lebih besar dan bersedia untuk berinteraksi. Jadi, jawaban yang tepat adalah D “All of the above.”"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
