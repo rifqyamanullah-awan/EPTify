@@ -62,6 +62,22 @@ def load_documents(path: Path) -> list[Any]:
         return [parse_json_text(block) for block in blocks]
 
 
+def validate_json_text(
+    raw_text: str,
+) -> tuple[dict[str, Any] | None, list[str], list[str]]:
+    """Urai teks JSON dan validasi sebagai set soal. Mengembalikan (doc_dict, errors, warnings)."""
+    try:
+        raw = parse_json_text(raw_text)
+    except LoadError as error:
+        return None, [str(error)], []
+
+    result = validate_document(raw)
+    if not result.ok or result.document is None:
+        return None, result.errors, result.warnings
+
+    return result.document.model_dump(), [], result.warnings
+
+
 def import_json_file(path: Path) -> list[ValidationResult]:
     """Baca berkas lalu validasi tiap dokumen di dalamnya."""
     return [validate_document(raw) for raw in load_documents(path)]
