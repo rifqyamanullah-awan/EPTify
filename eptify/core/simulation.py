@@ -1,172 +1,117 @@
-"""Mesin keadaan murni untuk mode simulasi tes EPTify."""
+from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from eptify.core.schemas.question_set import QuestionSetDocument
 
-from eptify.core.schemas.question_set import (
-    Listening,
-    QuestionSet,
-    Reading,
-    StructureWrittenExpression,
-)
-
-SIMULATION_ORDER = ("listening", "structure_written_expression", "reading")
-
-SIMULATION_QUESTION_COUNTS: dict[str, int] = {
-    "structure_written_expression": 40,
-    "reading": 50,
-    "listening": 50,
+SIMULATION_REQUIREMENTS: dict[str, dict[str, int | str]] = {
+    "structure_written_expression": {
+        "label": "Structure & Written Expression",
+        "required_questions": 40,
+        "duration_seconds": 25 * 60,
+    },
+    "reading": {
+        "label": "Reading Comprehension",
+        "required_questions": 50,
+        "duration_seconds": 55 * 60,
+    },
+    "listening": {
+        "label": "Listening Comprehension",
+        "required_questions": 50,
+        "duration_seconds": 35 * 60,
+    },
 }
 
-SIMULATION_MINUTES: dict[str, int] = {
-    "structure_written_expression": 25,
-    "reading": 55,
-    "listening": 35,
-}
-
-SECTION_LABELS: dict[str, str] = {
-    "listening": "Listening",
-    "structure_written_expression": "Structure dan Written Expression",
-    "reading": "Reading",
-}
+SIMULATION_SECTION_ORDER: list[str] = [
+    "structure_written_expression",
+    "reading",
+    "listening",
+]
 
 
-@dataclass(frozen=True)
-class SectionPlan:
-    """Rencana satu bagian dalam mode simulasi."""
-
-    section_type: str
-    question_count: int
-    time_limit_seconds: int
+@dataclass
+class SimulationEligibility:
+    eligible: bool
+    warnings: list[str] = field(default_factory=list)
 
 
-@dataclass(frozen=True)
-class SimulationState:
-    """Keadaan tak berubah (immutable) dari sesi simulasi yang sedang berjalan."""
+def check_simulation_eligibility(doc: QuestionSetDocument) -> SimulationEligibility:
+    counts: dict[str, int] = {
+        "structure_written_expression": 0,
+        "reading": 0,
+        "listening": 0,
+    }
+    for sec in doc.sections:
+        if sec.type == "structure_written_expression":
+            counts["structure_written_expression"] += len(sec.items)
+        elif sec.type == "reading":
+            counts["reading"] += len(sec.items)
+        elif sec.type == "listening":
+            for part in sec.parts:
+                counts["listening"] += len(part.items)
 
-    plan: tuple[SectionPlan, ...]
-    index: int
-    section_started_at: float
-    finished: bool
+    mismatches: list[str] = []
+    for sec_type in SIMULATION_SECTION_ORDER:
+        req = int(SIMULATION_REQUIREMENTS[sec_type]["required_questions"])
+        lbl = str(SIMULATION_REQUIREMENTS[sec_type]["label"])
+        actual = counts[sec_type]
+        if actual != req:
+            mismatches.append(f"{lbl} harus {req} soal (saat ini {actual} soal)")
 
-
-def time_limit_seconds(section_type: str) -> int:
-    """Mengembalikan batas waktu dalam detik untuk satu jenis bagian simulasi."""
-    if section_type not in SIMULATION_MINUTES:
-        raise ValueError(f"Jenis bagian simulasi tidak dikenal: {section_type!r}")
-    return SIMULATION_MINUTES[section_type] * 60
-
-
-def _count_section_questions(document: QuestionSet) -> dict[str, int]:
-    """Menghitung jumlah soal aktual pada setiap bagian dokumen."""
-    counts: dict[str, int] = {}
-    for section in document.sections:
-        if isinstance(section, (StructureWrittenExpression, Reading)):
-            counts[section.type] = len(section.items)
-        elif isinstance(section, Listening):
-            counts[section.type] = sum(len(part.items) for part in section.parts)
-    return counts
-
-
-def simulation_problems(document: QuestionSet) -> list[str]:
-    """Memeriksa apakah set soal memenuhi syarat jumlah soal untuk mode simulasi.
-
-    Mengembalikan daftar pesan galat berbahasa Indonesia; daftar kosong berarti
-    set soal sah dijalankan dalam mode simulasi.
-    """
-    actual_counts = _count_section_questions(document)
-    problems: list[str] = []
-
-    for section_type in SIMULATION_ORDER:
-        required = SIMULATION_QUESTION_COUNTS[section_type]
-        label = SECTION_LABELS[section_type]
-        if section_type not in actual_counts:
-            problems.append(
-                f"Set tanpa bagian {label} tidak bisa dikerjakan dalam mode simulasi "
-                f"(harus {required} soal)."
-            )
-            continue
-
-        actual = actual_counts[section_type]
-        if actual != required:
-            problems.append(
-                f"Set dengan jumlah soal {actual} pada bagian {label} tidak bisa "
-                f"dikerjakan dalam mode simulasi (harus {required} soal)."
-            )
-
-    return problems
-
-
-def can_simulate(document: QuestionSet) -> bool:
-    """Mengembalikan True hanya jika seluruh syarat simulasi terpenuhi."""
-    return len(simulation_problems(document)) == 0
-
-
-def plan_simulation(document: QuestionSet) -> tuple[SectionPlan, ...]:
-    """Menyusun rencana bagian simulasi berurutan; melempar ValueError jika tidak sah."""
-    problems = simulation_problems(document)
-    if problems:
-        raise ValueError("\n".join(problems))
-
-    return tuple(
-        SectionPlan(
-            section_type=section_type,
-            question_count=SIMULATION_QUESTION_COUNTS[section_type],
-            time_limit_seconds=time_limit_seconds(section_type),
+    if mismatches:
+        msg = (
+            "Jumlah soal Structure & Written Expression harus 40 soal, "
+            "Reading Comprehension harus 50 soal, dan Listening Comprehension harus 50 soal. "
+            f"Detail saat ini: {'; '.join(mismatches)}. "
+            "Jika tidak sesuai, set ini tidak akan bisa dikerjakan dalam mode simulasi (hanya mode latihan)."
         )
-        for section_type in SIMULATION_ORDER
-    )
+        return SimulationEligibility(eligible=False, warnings=[msg])
+
+    return SimulationEligibility(eligible=True, warnings=[])
 
 
-def start_simulation(plan: tuple[SectionPlan, ...], now: float) -> SimulationState:
-    """Memulai simulasi dari bagian pertama pada waktu `now`."""
-    if not plan:
-        raise ValueError("Rencana simulasi tidak boleh kosong")
-    return SimulationState(
-        plan=plan,
-        index=0,
-        section_started_at=now,
-        finished=False,
-    )
+class SimulationEngine:
+    def __init__(self, section_types: list[str], start_time: float) -> None:
+        ordered = [s for s in SIMULATION_SECTION_ORDER if s in section_types]
+        if not ordered:
+            raise ValueError("Simulasi membutuhkan minimal satu bagian soal yang valid")
+        self.sections: list[str] = ordered
+        self.current_index: int = 0
+        self.section_start_time: float = float(start_time)
+        self.finished: bool = False
+        self.aborted: bool = False
 
+    @property
+    def current_section(self) -> str:
+        return self.sections[self.current_index]
 
-def remaining_seconds(state: SimulationState, now: float) -> float:
-    """Menghitung sisa waktu bagian aktif dalam detik (tidak pernah negatif)."""
-    if state.finished:
-        return 0.0
-    current_plan = state.plan[state.index]
-    elapsed = max(0.0, now - state.section_started_at)
-    return max(0.0, float(current_plan.time_limit_seconds) - elapsed)
+    @property
+    def current_duration(self) -> int:
+        return int(SIMULATION_REQUIREMENTS[self.current_section]["duration_seconds"])
 
+    def remaining_seconds(self, now: float) -> int:
+        if self.finished or self.aborted:
+            return 0
+        elapsed = max(0.0, float(now) - self.section_start_time)
+        rem = int(round(self.current_duration - elapsed))
+        return max(0, rem)
 
-def is_expired(state: SimulationState, now: float) -> bool:
-    """Memeriksa apakah waktu untuk bagian aktif saat ini telah habis."""
-    if state.finished:
+    def tick(self, now: float) -> bool:
+        if self.finished or self.aborted:
+            return False
+        if self.remaining_seconds(now) <= 0:
+            return self.advance_section(now)
+        return False
+
+    def advance_section(self, now: float) -> bool:
+        if self.finished or self.aborted:
+            return False
+        if self.current_index + 1 < len(self.sections):
+            self.current_index += 1
+            self.section_start_time = float(now)
+            return True
+        self.finished = True
         return True
-    return remaining_seconds(state, now) <= 0.0
 
-
-def advance(state: SimulationState, now: float) -> SimulationState:
-    """Berpindah maju ke bagian berikutnya, atau menyelesaikan simulasi di bagian akhir."""
-    if state.finished:
-        return state
-
-    next_index = state.index + 1
-    if next_index >= len(state.plan):
-        return SimulationState(
-            plan=state.plan,
-            index=state.index,
-            section_started_at=state.section_started_at,
-            finished=True,
-        )
-
-    return SimulationState(
-        plan=state.plan,
-        index=next_index,
-        section_started_at=now,
-        finished=False,
-    )
-
-
-def can_show_feedback(state: SimulationState) -> bool:
-    """Umpan balik dan pembahasan hanya boleh tampil setelah simulasi selesai."""
-    return state.finished
+    def abort(self) -> None:
+        self.aborted = True
+        self.finished = True
