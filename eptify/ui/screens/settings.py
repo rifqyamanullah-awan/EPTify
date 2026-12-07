@@ -1,97 +1,119 @@
-"""Layar pengaturan aplikasi."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 import customtkinter as ctk
 
-from eptify.config import load_settings, save_settings
+from eptify.config import (
+    COLOR_PALETTE as C,
+    FONT_FAMILY,
+    FONT_SMALL,
+    KECEPATAN_SUARA_DEFAULT,
+    PEMETAAN_SUARA_DEFAULT,
+    PILIHAN_SUARA_TERSEDIA,
+    load_settings,
+    save_settings,
+)
+from eptify.ui.dialogs import show_info
+from eptify.ui.widgets import CleanDropdown
+
+if TYPE_CHECKING:
+    from eptify.ui.app import EPTifyApp
 
 
 class SettingsScreen(ctk.CTkFrame):
-    """Layar pengaturan tema tampilan dan konfigurasi AI."""
-
-    def __init__(self, master, app=None):
-        super().__init__(master, fg_color="transparent")
+    def __init__(self, master: ctk.CTkBaseClass, app: "EPTifyApp") -> None:
+        super().__init__(master, fg_color=C["bg_primary"], corner_radius=0)
         self.app = app
         self.settings = load_settings()
 
+        self.man_var = ctk.StringVar(value=self.settings["voices"].get("man", PEMETAAN_SUARA_DEFAULT["man"]))
+        self.woman_var = ctk.StringVar(value=self.settings["voices"].get("woman", PEMETAAN_SUARA_DEFAULT["woman"]))
+        self.narrator_var = ctk.StringVar(
+            value=self.settings["voices"].get("narrator", PEMETAAN_SUARA_DEFAULT["narrator"])
+        )
+
+        self._build_ui()
+
+    def _build_ui(self) -> None:
         ctk.CTkLabel(
             self,
             text="Pengaturan Aplikasi",
-            font=ctk.CTkFont(size=20, weight="bold"),
-        ).pack(anchor="w", padx=20, pady=(20, 16))
+            font=ctk.CTkFont(family=FONT_FAMILY, size=24, weight="bold"),
+            text_color=C["text_primary"],
+        ).pack(anchor="w", padx=28, pady=(24, 12))
 
-        form = ctk.CTkFrame(self)
-        form.pack(fill="x", padx=20, pady=8)
+        card = ctk.CTkFrame(
+            self,
+            fg_color=C["white"],
+            corner_radius=12,
+            border_width=1,
+            border_color=C["border"],
+        )
+        card.pack(fill="x", padx=28, pady=8)
 
-        ctk.CTkLabel(form, text="Tema Tampilan:").grid(
-            row=0, column=0, sticky="w", padx=16, pady=12
-        )
-        self.theme_var = ctk.StringVar(value=self.settings.get("theme", "System"))
-        self.theme_menu = ctk.CTkOptionMenu(
-            form,
-            values=["System", "Light", "Dark"],
-            variable=self.theme_var,
-        )
-        self.theme_menu.grid(row=0, column=1, sticky="w", padx=16, pady=12)
+        ctk.CTkLabel(
+            card,
+            text="Pemetaan Suara Default edge-tts (Listening)",
+            font=ctk.CTkFont(family=FONT_FAMILY, size=16, weight="bold"),
+            text_color=C["text_primary"],
+        ).pack(anchor="w", padx=20, pady=(16, 10))
 
-        ctk.CTkLabel(form, text="Kunci API AI:").grid(
-            row=1, column=0, sticky="w", padx=16, pady=12
-        )
-        self.api_key_entry = ctk.CTkEntry(form, width=360, show="*")
-        self.api_key_entry.insert(0, self.settings.get("api_key", ""))
-        self.api_key_entry.grid(row=1, column=1, sticky="w", padx=16, pady=12)
+        for label, var, vals in [
+            (
+                f"Pembicara Man (Kecepatan {KECEPATAN_SUARA_DEFAULT['man']}):",
+                self.man_var,
+                PILIHAN_SUARA_TERSEDIA["man"],
+            ),
+            (
+                f"Pembicara Woman (Kecepatan {KECEPATAN_SUARA_DEFAULT['woman']}):",
+                self.woman_var,
+                PILIHAN_SUARA_TERSEDIA["woman"],
+            ),
+            (
+                f"Pembicara Narrator (Kecepatan {KECEPATAN_SUARA_DEFAULT['narrator']}):",
+                self.narrator_var,
+                PILIHAN_SUARA_TERSEDIA["narrator"],
+            ),
+        ]:
+            row = ctk.CTkFrame(card, fg_color="transparent")
+            row.pack(fill="x", padx=20, pady=6)
+            ctk.CTkLabel(
+                row,
+                text=label,
+                width=290,
+                anchor="w",
+                font=ctk.CTkFont(family=FONT_SMALL, size=13),
+                text_color=C["text_primary"],
+            ).pack(side="left")
 
-        ctk.CTkLabel(form, text="Alamat Penyedia:").grid(
-            row=2, column=0, sticky="w", padx=16, pady=12
-        )
-        self.base_url_entry = ctk.CTkEntry(
-            form, width=360, placeholder_text="Contoh: https://api.groq.com/openai/v1"
-        )
-        self.base_url_entry.insert(0, self.settings.get("base_url", ""))
-        self.base_url_entry.grid(row=2, column=1, sticky="w", padx=16, pady=12)
-
-        ctk.CTkLabel(form, text="Nama Model AI:").grid(
-            row=3, column=0, sticky="w", padx=16, pady=12
-        )
-        self.model_entry = ctk.CTkEntry(
-            form, width=360, placeholder_text="Contoh: llama-3.3-70b-versatile"
-        )
-        self.model_entry.insert(0, self.settings.get("model_name", ""))
-        self.model_entry.grid(row=3, column=1, sticky="w", padx=16, pady=12)
-
-        ctk.CTkLabel(form, text="Batas Pemakaian Harian:").grid(
-            row=4, column=0, sticky="w", padx=16, pady=12
-        )
-        self.limit_entry = ctk.CTkEntry(form, width=120)
-        self.limit_entry.insert(0, str(self.settings.get("daily_limit", 20)))
-        self.limit_entry.grid(row=4, column=1, sticky="w", padx=16, pady=12)
-
-        self.status_label = ctk.CTkLabel(self, text="", font=ctk.CTkFont(size=13))
-        self.status_label.pack(anchor="w", padx=20, pady=(12, 6))
+            dd = CleanDropdown(
+                row,
+                values=vals,
+                variable=var,
+                width=280,
+                height=36,
+                show_arrow=True,
+                font_size=13,
+            )
+            dd.pack(side="left")
 
         ctk.CTkButton(
-            self,
+            card,
             text="Simpan Pengaturan",
-            command=self._handle_save,
-        ).pack(anchor="w", padx=20, pady=8)
+            height=38,
+            fg_color=C["accent"],
+            hover_color=C["accent_hover"],
+            text_color=C["white"],
+            font=ctk.CTkFont(family=FONT_FAMILY, size=14, weight="bold"),
+            command=self._save,
+        ).pack(anchor="w", padx=20, pady=(16, 20))
 
-    def _handle_save(self) -> None:
-        raw_limit = self.limit_entry.get().strip()
-        if not raw_limit.isdigit() or int(raw_limit) <= 0:
-            self.status_label.configure(
-                text="Galat: Batas pemakaian harian harus berupa bilangan bulat positif.",
-                text_color="#E74C3C",
-            )
-            return
-
-        new_settings = {
-            "theme": self.theme_var.get(),
-            "api_key": self.api_key_entry.get().strip(),
-            "base_url": self.base_url_entry.get().strip(),
-            "model_name": self.model_entry.get().strip(),
-            "daily_limit": int(raw_limit),
+    def _save(self) -> None:
+        self.settings["voices"] = {
+            "man": self.man_var.get(),
+            "woman": self.woman_var.get(),
+            "narrator": self.narrator_var.get(),
         }
-        save_settings(new_settings)
-        ctk.set_appearance_mode(new_settings["theme"])
-        self.status_label.configure(
-            text="Pengaturan berhasil disimpan ke perangkat Anda.",
-            text_color="#2ECC71",
-        )
+        self.settings["rates"] = dict(KECEPATAN_SUARA_DEFAULT)
+        save_settings(self.settings)
+        show_info(self, "Tersimpan", "Pengaturan suara edge-tts berhasil disimpan.")
