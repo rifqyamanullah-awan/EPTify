@@ -1,83 +1,36 @@
-"""Membaca berkas JSON dari disk dengan aman, lalu menyerahkannya ke validasi.
+from __future__ import annotations
 
-Perlindungan di sini: batas ukuran berkas, penolakan key ganda dalam satu
-objek (json.loads biasa diam-diam memakai nilai terakhir), dan pesan galat
-berbahasa Indonesia untuk JSON yang rusak.
-"""
-
-import json
-import re
 from pathlib import Path
-from typing import Any
+from eptify.core.validation import ValidationResult, validate_json_text
 
-from eptify.core.validation import ValidationResult, validate_document
-
-MAX_FILE_BYTES = 5 * 1024 * 1024  # tolak berkas > 5 MB sebelum dibaca
+MAX_JSON_BYTES = 5 * 1024 * 1024
 
 
-class LoadError(Exception):
-    """Berkas tidak dapat dibaca sebagai JSON (pesan sudah berbahasa Indonesia)."""
+def parse_json_text(text: str, require_answers: bool = True) -> ValidationResult:
+    raw_bytes = text.encode("utf-8", errors="ignore")
+    if len(raw_bytes) > MAX_JSON_BYTES:
+        return ValidationResult(
+            errors=[f"dokumen: ukuran JSON ({len(raw_bytes)} byte) melebihi batas maksimal 5 MB"]
+        )
+    return validate_json_text(text, require_answers=require_answers)
 
 
-def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict:
-    # json.loads biasa diam-diam memakai nilai terakhir bila key kembar.
-    result: dict[str, Any] = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(
-                f'key "{key}" muncul lebih dari satu kali dalam satu objek'
-            )
-        result[key] = value
-    return result
+def import_json_file(file_path: str | Path, require_answers: bool = True) -> ValidationResult:
+    path = Path(file_path)
+    if not path.exists() or not path.is_file():
+        return ValidationResult(errors=[f"berkas: berkas '{path}' tidak ditemukan"])
 
+    size = path.stat().st_size
+    if size > MAX_JSON_BYTES:
+        return ValidationResult(
+            errors=[f"berkas: ukuran berkas ({size / (1024 * 1024):.2f} MB) melebihi batas maksimal 5 MB"]
+        )
 
-def parse_json_text(text: str) -> Any:
-    try:
-        return json.loads(text, object_pairs_hook=_reject_duplicate_keys)
-    except json.JSONDecodeError as error:
-        raise LoadError(
-            f"JSON tidak valid (baris {error.lineno}, kolom {error.colno}): {error.msg}"
-        ) from error
-    except ValueError as error:  # key ganda
-        raise LoadError(str(error)) from error
-    except RecursionError as error:
-        raise LoadError("JSON terlalu dalam bersarang") from error
-
-
-def load_documents(path: Path) -> list[Any]:
-    """Baca satu berkas JSON, atau semua blok ```json dalam berkas Markdown.
-    menolak jika ukuran berkas > MAX_FILE_BYTES, atau jika JSON rusak, atau jika ada key ganda dalam satu objek."""
-    if path.stat().st_size > MAX_FILE_BYTES:
-        raise LoadError(f"berkas lebih besar dari {MAX_FILE_BYTES // (1024 * 1024)} MB")
     try:
         text = path.read_text(encoding="utf-8-sig")
-    except UnicodeDecodeError as error:
-        raise LoadError("berkas bukan teks UTF-8") from error
-    try:
-        return [parse_json_text(text)]
-    except LoadError:
-        blocks = re.findall(r"```json\s*\n(.*?)\n```", text, flags=re.DOTALL)
-        if not blocks:
-            raise
-        return [parse_json_text(block) for block in blocks]
+    except UnicodeDecodeError:
+        return ValidationResult(errors=["berkas: pengkodean karakter harus UTF-8"])
+    except OSError as exc:
+        return ValidationResult(errors=[f"berkas: gagal membaca berkas ({exc})"])
 
-
-def validate_json_text(
-    raw_text: str,
-) -> tuple[dict[str, Any] | None, list[str], list[str]]:
-    """Urai teks JSON dan validasi sebagai set soal. Mengembalikan (doc_dict, errors, warnings)."""
-    try:
-        raw = parse_json_text(raw_text)
-    except LoadError as error:
-        return None, [str(error)], []
-
-    result = validate_document(raw)
-    if not result.ok or result.document is None:
-        return None, result.errors, result.warnings
-
-    return result.document.model_dump(), [], result.warnings
-
-
-def import_json_file(path: Path) -> list[ValidationResult]:
-    """Baca berkas lalu validasi tiap dokumen di dalamnya."""
-    return [validate_document(raw) for raw in load_documents(path)]
+    return validate_json_text(text, require_answers=require_answers)
