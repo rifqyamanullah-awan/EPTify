@@ -1,76 +1,88 @@
-"""Pengelola koneksi dan inisialisasi skema basis data SQLite EPTify."""
+from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+from eptify.config import get_db_path
 
-from eptify.config import APP_DIR
 
-DEFAULT_DB_PATH = APP_DIR / "eptify.db"
-
-SCHEMA_STATEMENTS = (
-    """
-CREATE TABLE IF NOT EXISTS sets (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS question_sets (
+    id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
     origin TEXT NOT NULL,
-    question_count INTEGER NOT NULL CHECK (question_count >= 0),
-    document_json TEXT NOT NULL,
+    document TEXT NOT NULL,
     created_at TEXT NOT NULL
-);""",
-    """
+);
+
 CREATE TABLE IF NOT EXISTS attempts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    set_id INTEGER NOT NULL,
-    mode TEXT NOT NULL CHECK (mode IN ('practice', 'simulation')),
+    id TEXT PRIMARY KEY,
+    set_id TEXT NOT NULL,
+    mode TEXT NOT NULL,
     started_at TEXT NOT NULL,
     finished_at TEXT,
-    FOREIGN KEY (set_id) REFERENCES sets(id) ON DELETE CASCADE
-);""",
-    """
-CREATE TABLE IF NOT EXISTS answers (
-    attempt_id INTEGER NOT NULL,
-    item_id TEXT NOT NULL,
-    choice TEXT NOT NULL CHECK (choice IN ('A', 'B', 'C', 'D')),
-    answered_at TEXT NOT NULL,
-    PRIMARY KEY (attempt_id, item_id),
+    score_correct INTEGER DEFAULT 0,
+    score_total INTEGER DEFAULT 0,
+    status TEXT DEFAULT 'in_progress',
+    FOREIGN KEY (set_id) REFERENCES question_sets(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS attempt_answers (
+    attempt_id TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    answer TEXT,
+    is_correct INTEGER DEFAULT 0,
+    PRIMARY KEY (attempt_id, question_id),
     FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE
-);""",
-    """
+);
+
 CREATE TABLE IF NOT EXISTS flags (
-    attempt_id INTEGER NOT NULL,
-    item_id TEXT NOT NULL,
-    PRIMARY KEY (attempt_id, item_id),
+    attempt_id TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    PRIMARY KEY (attempt_id, question_id),
     FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE
-);""",
-    """
+);
+
 CREATE TABLE IF NOT EXISTS highlights (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    attempt_id INTEGER NOT NULL,
+    set_id TEXT NOT NULL,
     passage_id TEXT NOT NULL,
-    line INTEGER NOT NULL CHECK (line >= 1),
-    start_char INTEGER NOT NULL CHECK (start_char >= 0),
-    end_char INTEGER NOT NULL CHECK (start_char < end_char),
-    FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE
-);""",
-    "PRAGMA user_version = 1;",
-)
+    line INTEGER NOT NULL,
+    start_char INTEGER NOT NULL,
+    end_char INTEGER NOT NULL,
+    FOREIGN KEY (set_id) REFERENCES question_sets(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ai_explanations (
+    set_id TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    language TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    model TEXT NOT NULL,
+    PRIMARY KEY (set_id, question_id, language)
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage_daily (
+    usage_date TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (usage_date, kind)
+);
+"""
 
 
-def connect(path: Path | str | None = None) -> sqlite3.Connection:
-    """Membuka koneksi SQLite dengan Row factory dan foreign keys aktif."""
-    target = DEFAULT_DB_PATH if path is None else Path(path)
-    if str(target) != ":memory:":
-        target.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(target))
+def connect_db(db_path: str | Path | None = None) -> sqlite3.Connection:
+    path = Path(db_path) if db_path is not None else get_db_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 
-def init_db(conn: sqlite3.Connection) -> None:
-    """Membuat tabel inti jika belum ada dan mencatat versi skema."""
-    with conn:
-        if not conn.in_transaction:
-            conn.execute("BEGIN")
-        for statement in SCHEMA_STATEMENTS:
-            conn.execute(statement)
+def init_db(db_path: str | Path | None = None) -> None:
+    conn = connect_db(db_path)
+    try:
+        with conn:
+            conn.executescript(SCHEMA_SQL)
+    finally:
+        conn.close()
