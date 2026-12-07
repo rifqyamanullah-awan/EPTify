@@ -1,200 +1,261 @@
-"""Aturan bentuk data (model Pydantic) untuk set soal EPTify.
-
-Berkas ini adalah "buku aturan": hanya menjelaskan key apa saja yang ada,
-tipenya, dan batasnya. Cara memeriksa dan pesan galat ada di core/validation.py.
-"""
+from __future__ import annotations
 
 import re
-from typing import Annotated, Literal
+from typing import Literal, Union
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    field_validator,
-    model_validator,
-)
-
-KEYS = ("A", "B", "C", "D")
-ID_PATTERN = r"^[A-Za-z0-9_-]{1,40}$"
-# Nama berkas audio: huruf kecil, angka, _ atau -, berakhiran .mp3.
-# Tidak ada "/", "\" atau "..", sehingga tidak mungkin keluar dari folder audio.
-AUDIO_PATTERN = r"^[a-z0-9_-]{1,60}\.mp3$"
-
-Letter = Literal["A", "B", "C", "D"]
-Id = Annotated[str, Field(pattern=ID_PATTERN)]
-AudioName = Annotated[str, Field(pattern=AUDIO_PATTERN)]
-Line = Annotated[str, Field(min_length=1, max_length=500)]
+AUDIO_FILENAME_RE = re.compile(r"^[a-z0-9_-]{1,60}\.mp3$")
+VALID_CHOICES = ("A", "B", "C", "D")
 
 
 class StrictModel(BaseModel):
-    """Dasar semua model: key yang tidak dikenal ditolak (menangkap salah ketik)."""
-
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=False)
 
 
-class Source(StrictModel):
+class SourceMeta(StrictModel):
     origin: Literal["own", "campus", "open_license", "ai_generated", "user_import"]
-    title: str | None = Field(default=None, max_length=200)
-    license: str | None = Field(default=None, max_length=200)
-    url: str | None = Field(default=None, max_length=500)
-    notes: str | None = Field(default=None, max_length=1000)
-
-    @field_validator("url")
-    @classmethod
-    def url_must_be_http(cls, value: str | None) -> str | None:
-        # Jika suatu saat UI membuka URL ini, hanya http(s) yang aman.
-        if value is not None and not re.match(r"^https?://", value):
-            raise ValueError("url harus diawali http:// atau https://")
-        return value
 
 
-class Choices(StrictModel):
-    A: str = Field(min_length=1, max_length=200)
-    B: str = Field(min_length=1, max_length=200)
-    C: str = Field(min_length=1, max_length=200)
-    D: str = Field(min_length=1, max_length=200)
+class ChoicesModel(StrictModel):
+    A: str = Field(min_length=1)
+    B: str = Field(min_length=1)
+    C: str = Field(min_length=1)
+    D: str = Field(min_length=1)
 
 
-class ItemBase(StrictModel):
-    id: Id
-    answer: Letter | None = None  # None dibolehkan hanya pada draf (lihat final)
-    explanation: str | None = Field(default=None, max_length=1500)
-
-
-# --- Structure & Written Expression ---
-
-
-class Structure(ItemBase):
+class StructureItem(StrictModel):
+    id: str = Field(min_length=1)
     format: Literal["structure"]
-    stem: str = Field(min_length=1, max_length=500)
-    choices: Choices
+    stem: str = Field(min_length=1)
+    choices: ChoicesModel
+    answer: Literal["A", "B", "C", "D"] | None = None
+    explanation: str | None = None
+
+    @field_validator("stem")
+    @classmethod
+    def check_blank(cls, v: str) -> str:
+        blanks = re.findall(r"_{3,}", v)
+        if len(blanks) != 1:
+            raise ValueError("soal structure harus memiliki tepat satu penanda bagian kosong (____)")
+        return v
+
+
+class WrittenExpressionSegment(StrictModel):
+    text: str = Field(min_length=1)
+    key: Literal["A", "B", "C", "D"] | None = None
 
     @model_validator(mode="after")
-    def has_one_blank(self):
-        if len(re.findall(r"_{3,}", self.stem)) != 1:
-            raise ValueError("stem harus memuat tepat satu isian (___)")
-        return self
-
-
-class Segment(StrictModel):
-    text: str = Field(min_length=1, max_length=300)
-    key: Letter | None = None
-
-
-class WrittenExpression(ItemBase):
-    format: Literal["written_expression"]
-    segments: list[Segment] = Field(min_length=1)
-
-    @model_validator(mode="after")
-    def check_segments(self):
-        keys = [s.key for s in self.segments if s.key is not None]
-        if keys != list(KEYS):
-            raise ValueError("segmen berkunci harus tepat A, B, C, D secara berurutan")
-        for s in self.segments:
-            if s.key is not None and s.text != s.text.strip():
+    def validate_segment_spacing(self) -> "WrittenExpressionSegment":
+        if self.key is not None:
+            if self.text != self.text.strip():
                 raise ValueError(
-                    f"segmen {s.key} tidak boleh diawali atau diakhiri spasi; "
-                    "letakkan spasi pada segmen tanpa key"
+                    f"segmen berkunci '{self.key}' tidak boleh memiliki spasi di awal atau akhir teks"
                 )
-        sentence = "".join(s.text for s in self.segments)
-        if sentence != sentence.strip():
-            raise ValueError("kalimat tidak boleh diawali atau diakhiri spasi")
-        if "  " in sentence:
-            raise ValueError("kalimat gabungan memuat spasi ganda")
         return self
 
 
-QuestionItem = Annotated[Structure | WrittenExpression, Field(discriminator="format")]
-
-
-class StructureWrittenExpression(StrictModel):
-    type: Literal["structure_written_expression"]
-    items: list[QuestionItem] = Field(min_length=1)
-
-
-# --- Reading ---
-
-
-class Passage(StrictModel):
-    id: Id
-    title: str | None = Field(default=None, max_length=200)
-    # list paragraf -> list baris -> teks baris. Paragraf tidak boleh kosong.
-    paragraphs: list[Annotated[list[Line], Field(min_length=1)]] = Field(
-        min_length=1, max_length=12
-    )
+class WrittenExpressionItem(StrictModel):
+    id: str = Field(min_length=1)
+    format: Literal["written_expression"]
+    segments: list[WrittenExpressionSegment] = Field(min_length=4)
+    answer: Literal["A", "B", "C", "D"] | None = None
+    explanation: str | None = None
 
     @model_validator(mode="after")
-    def lines_have_no_edge_spaces(self):
-        for p_index, paragraph in enumerate(self.paragraphs):
-            for l_index, line in enumerate(paragraph):
-                if line != line.strip():
-                    raise ValueError(
-                        f"paragraphs[{p_index}][{l_index}]: baris tidak boleh "
-                        "diawali atau diakhiri spasi"
-                    )
+    def validate_keys(self) -> "WrittenExpressionItem":
+        keys = [seg.key for seg in self.segments if seg.key is not None]
+        if len(keys) != 4 or set(keys) != {"A", "B", "C", "D"}:
+            raise ValueError("written_expression harus memiliki tepat 4 segmen berkunci A, B, C, dan D")
         return self
 
 
-class ReadingItem(ItemBase):
-    passage_id: Id
-    question: str = Field(min_length=1, max_length=500)
-    choices: Choices
+SWEItem = Union[StructureItem, WrittenExpressionItem]
 
 
-class Reading(StrictModel):
+class StructureWrittenExpressionSection(StrictModel):
+    type: Literal["structure_written_expression"]
+    items: list[SWEItem] = Field(min_length=1)
+
+
+class ReadingPassage(StrictModel):
+    id: str = Field(min_length=1)
+    title: str | None = None
+    paragraphs: list[list[str]] = Field(min_length=1)
+
+    @field_validator("paragraphs")
+    @classmethod
+    def validate_paragraphs_non_empty(cls, v: list[list[str]]) -> list[list[str]]:
+        for idx, para in enumerate(v):
+            if not para:
+                raise ValueError(f"paragraf ke-{idx + 1} tidak boleh kosong")
+        return v
+
+
+class ReadingItem(StrictModel):
+    id: str = Field(min_length=1)
+    passage_id: str = Field(min_length=1)
+    question: str = Field(min_length=1)
+    choices: ChoicesModel
+    answer: Literal["A", "B", "C", "D"] | None = None
+    explanation: str | None = None
+
+
+class ReadingSection(StrictModel):
     type: Literal["reading"]
-    passages: list[Passage] = Field(min_length=1)
+    passages: list[ReadingPassage] = Field(min_length=1)
     items: list[ReadingItem] = Field(min_length=1)
 
 
-# --- Listening ---
-
-
-class Turn(StrictModel):
+class ListeningTurn(StrictModel):
     speaker: Literal["man", "woman", "narrator"]
-    text: str = Field(min_length=1, max_length=2000)
+    text: str = Field(min_length=1)
 
 
-class Script(StrictModel):
-    id: Id
-    audio: AudioName | None = None
-    turns: list[Turn] | None = Field(default=None, min_length=1)
+class ListeningScript(StrictModel):
+    id: str = Field(min_length=1)
+    audio: str = Field(min_length=1)
+    turns: list[ListeningTurn] = Field(min_length=1)
 
-    @model_validator(mode="after")
-    def has_audio_or_turns(self):
-        if not self.audio and not self.turns:
-            raise ValueError("naskah harus memiliki audio atau turns")
-        return self
+    @field_validator("audio")
+    @classmethod
+    def validate_audio_name(cls, v: str) -> str:
+        if not AUDIO_FILENAME_RE.match(v):
+            raise ValueError(
+                "nama berkas audio tidak valid; hanya huruf kecil, angka, '_', '-', dan diakhiri .mp3 (maks 60 karakter)"
+            )
+        return v
 
 
-class ListeningItem(ItemBase):
-    script_id: Id
-    question_audio: AudioName | None = None
-    question: str = Field(min_length=1, max_length=500)
-    choices: Choices
+class ListeningItem(StrictModel):
+    id: str = Field(min_length=1)
+    script_id: str = Field(min_length=1)
+    question_audio: str | None = None
+    question: str = Field(min_length=1)
+    choices: ChoicesModel
+    answer: Literal["A", "B", "C", "D"] | None = None
+    explanation: str | None = None
+
+    @field_validator("question_audio")
+    @classmethod
+    def validate_question_audio_name(cls, v: str | None) -> str | None:
+        if v is None or v == "":
+            return None
+        if not AUDIO_FILENAME_RE.match(v):
+            raise ValueError(
+                "nama berkas question_audio tidak valid; harus berpola ^[a-z0-9_-]{1,60}\\.mp3$"
+            )
+        return v
 
 
 class ListeningPart(StrictModel):
     format: Literal["short_conversation", "long_conversation", "talk"]
-    scripts: list[Script] = Field(min_length=1)
+    scripts: list[ListeningScript] = Field(min_length=1)
     items: list[ListeningItem] = Field(min_length=1)
 
+    @model_validator(mode="after")
+    def validate_listening_part_rules(self) -> "ListeningPart":
+        script_map: dict[str, ListeningScript] = {}
+        for sc in self.scripts:
+            script_map[sc.id] = sc
+            if self.format == "short_conversation":
+                if len(sc.turns) != 2:
+                    raise ValueError(
+                        f"naskah '{sc.id}' (short_conversation) harus memiliki tepat 2 giliran bicara"
+                    )
+            elif self.format == "long_conversation":
+                if len(sc.turns) < 4:
+                    raise ValueError(
+                        f"naskah '{sc.id}' (long_conversation) harus memiliki minimal 4 giliran bicara"
+                    )
+                for i in range(1, len(sc.turns)):
+                    if sc.turns[i].speaker == sc.turns[i - 1].speaker:
+                        raise ValueError(
+                            f"naskah '{sc.id}' (long_conversation) harus memiliki pembicara yang bergantian"
+                        )
+            elif self.format == "talk":
+                speakers = {t.speaker for t in sc.turns}
+                if len(speakers) != 1:
+                    raise ValueError(
+                        f"naskah '{sc.id}' (talk) hanya boleh dibawakan oleh satu pembicara"
+                    )
 
-class Listening(StrictModel):
+        items_per_script: dict[str, int] = {sc.id: 0 for sc in self.scripts}
+        for it in self.items:
+            if it.script_id not in script_map:
+                raise ValueError(
+                    f"soal '{it.id}' merujuk script_id '{it.script_id}' yang tidak ditemukan di bagian ini"
+                )
+            items_per_script[it.script_id] += 1
+            if self.format in ("long_conversation", "talk") and not it.question_audio:
+                raise ValueError(
+                    f"soal '{it.id}' pada format '{self.format}' wajib mencantumkan question_audio"
+                )
+
+        if self.format == "short_conversation":
+            for sc_id, count in items_per_script.items():
+                if count != 1:
+                    raise ValueError(
+                        f"naskah '{sc_id}' pada short_conversation harus memiliki tepat 1 soal (ditemukan {count})"
+                    )
+        return self
+
+
+class ListeningSection(StrictModel):
     type: Literal["listening"]
     parts: list[ListeningPart] = Field(min_length=1)
 
 
-Section = Annotated[
-    StructureWrittenExpression | Reading | Listening,
-    Field(discriminator="type"),
-]
+SectionUnion = Union[StructureWrittenExpressionSection, ReadingSection, ListeningSection]
 
 
-class QuestionSet(StrictModel):
-    schema_version: Literal["1.0"]
-    kind: Literal["question_set"]
-    title: str = Field(min_length=1, max_length=120)
-    source: Source
-    sections: list[Section] = Field(min_length=1, max_length=3)
+class QuestionSetDocument(StrictModel):
+    schema_version: Literal["1.0"] = "1.0"
+    kind: Literal["question_set"] = "question_set"
+    title: str = Field(min_length=1)
+    source: SourceMeta
+    sections: list[SectionUnion] = Field(min_length=1, max_length=3)
+
+    @model_validator(mode="after")
+    def validate_document_constraints(self) -> "QuestionSetDocument":
+        seen_ids: set[str] = set()
+        seen_section_types: set[str] = set()
+        total_items = 0
+
+        def register_id(obj_id: str, label: str) -> None:
+            if obj_id in seen_ids:
+                raise ValueError(f"ID duplikat '{obj_id}' ditemukan pada {label}; seluruh ID harus unik")
+            seen_ids.add(obj_id)
+
+        for sec in self.sections:
+            if sec.type in seen_section_types:
+                raise ValueError(f"bagian '{sec.type}' muncul lebih dari sekali dalam satu set")
+            seen_section_types.add(sec.type)
+
+            if sec.type == "structure_written_expression":
+                for it in sec.items:
+                    register_id(it.id, "soal Structure/Written Expression")
+                    total_items += 1
+            elif sec.type == "reading":
+                passage_ids: set[str] = set()
+                for p in sec.passages:
+                    register_id(p.id, "teks Reading")
+                    passage_ids.add(p.id)
+                for it in sec.items:
+                    register_id(it.id, "soal Reading")
+                    if it.passage_id not in passage_ids:
+                        raise ValueError(
+                            f"soal Reading '{it.id}' merujuk passage_id '{it.passage_id}' yang tidak ada"
+                        )
+                    total_items += 1
+            elif sec.type == "listening":
+                for part in sec.parts:
+                    for sc in part.scripts:
+                        register_id(sc.id, "naskah Listening")
+                    for it in part.items:
+                        register_id(it.id, "soal Listening")
+                        total_items += 1
+
+        if total_items > 300:
+            raise ValueError(f"jumlah total soal ({total_items}) melebihi batas maksimal 300 soal per set")
+
+        return self
