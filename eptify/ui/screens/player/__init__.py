@@ -1,1 +1,0 @@
-"""Komponen pemutar soal."""
