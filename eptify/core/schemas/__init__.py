@@ -1,1 +1,0 @@
-"""Skema data Pydantic."""

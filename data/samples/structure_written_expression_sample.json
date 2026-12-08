@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "kind": "question_set",
+  "title": "Contoh Soal Structure dan Written Expression - Set 1",
+  "source": {
+    "origin": "own",
+    "notes": "Set latihan mandiri 20 butir soal Structure dan Written Expression untuk EPTify."
+  },
+  "sections": [
+    {
+      "type": "structure_written_expression",
+      "items": [
+        {
+          "id": "s1",
+          "format": "structure",
+          "stem": "The migration patterns of Arctic terns ____ across thousands of kilometers every year.",
+          "choices": {
+            "A": "they stretch",
+            "B": "stretching",
+            "C": "stretch",
+            "D": "which stretch"
+          },
+          "answer": "C",
+          "explanation": "Kalimat ini membutuhkan kata kerja utama (predikat) untuk subjek jamak 'The migration patterns'. Pilihan C ('stretch') adalah kata kerja bentuk jamak yang tepat dalam kalimat fakta umum."
+        },
+        {
+          "id": "s2",
+          "format": "structure",
+          "stem": "Not only ____ excess heat from urban streets, but they also improve local air quality.",
+          "choices": {
+            "A": "street trees absorb",
+            "B": "do street trees absorb",
+            "C": "absorbing street trees",
+            "D": "street trees are absorbed"
+          },
+          "answer": "B",
+          "explanation": "Ketika kalimat diawali ungkapan negatif seperti 'Not only', susunan subjek dan kata kerja bantu harus dibalik (inversi). Pilihan B ('do street trees absorb') memenuhi aturan inversi yang benar."
+        },
+        {
+          "id": "s3",
+          "format": "structure",
+          "stem": "____ in 1928, penicillin revolutionized the treatment of bacterial infections worldwide.",
+          "choices": {
+            "A": "Discovered",
+            "B": "Discovering",
+            "C": "It was discovered",
+            "D": "To discover"
+          },
+          "answer": "A",
+          "explanation": "Klausa partisipial di awal kalimat menerangkan subjek 'penicillin' yang menerima tindakan (ditemukan). Bentuk lampau pasif 'Discovered' merupakan pilihan yang paling ringkas dan tepat."
+        },
+        {
+          "id": "s4",
+          "format": "structure",
+          "stem": "The librarian asked the students ____ their reference books before the library closed.",
+          "choices": {
+            "A": "return",
+            "B": "returning",
+            "C": "to return",
+            "D": "returned"
+          },
+          "answer": "C",
+          "explanation": "Kata kerja 'ask' yang diikuti objek orang ('the students') memerlukan pola 'to + infinitive'. Pilihan C ('to return') melengkapi struktur kalimat dengan tepat."
+        },
+        {
+          "id": "s5",
+          "format": "structure",
+          "stem": "Mount Tambora's eruption in 1815 was ____ volcanic event recorded in modern human history.",
+          "choices": {
+            "A": "the most powerful",
+            "B": "more powerful",
+            "C": "most powerfully",
+            "D": "as powerful as"
+          },
+          "answer": "A",
+          "explanation": "Karena membandingkan satu letusan dengan seluruh letusan lain dalam sejarah modern, diperlukan bentuk superlatif dengan kata sandang 'the', yaitu 'the most powerful'."
+        },
+        {
+          "id": "s6",
+          "format": "structure",
+          "stem": "Neither the laboratory equipment nor the chemical samples ____ ready for inspection yesterday.",
+          "choices": {
+            "A": "was",
+            "B": "were",
+            "C": "has been",
+            "D": "is"
+          },
+          "answer": "B",
+          "explanation": "Pada struktur 'Neither ... nor ...', kata kerja mengikuti subjek yang paling dekat dengannya. Subjek terdekat adalah 'the chemical samples' (jamak) dan keterangan waktunya lampau ('yesterday'), sehingga jawabannya 'were'."
+        },
+        {
+          "id": "s7",
+          "format": "structure",
+          "stem": "Photosynthesis is the biochemical process ____ green plants convert sunlight into chemical energy.",
+          "choices": {
+            "A": "which",
+            "B": "by which",
+            "C": "what",
+            "D": "whose"
+          },
+          "answer": "B",
+          "explanation": "Klausa sifat setelah 'the biochemical process' sudah memiliki subjek dan objek lengkap, sehingga memerlukan preposisi beserta kata ganti penghubung ('by which') yang bermakna 'melalui proses tersebut'."
+        },
+        {
+          "id": "s8",
+          "format": "structure",
+          "stem": "Had the coastal engineers ____ the sea wall earlier, the harbor would have avoided severe flooding.",
+          "choices": {
+            "A": "reinforce",
+            "B": "reinforcing",
+            "C": "reinforced",
+            "D": "been reinforced"
+          },
+          "answer": "C",
+          "explanation": "Kalimat ini merupakan bentuk inversi pengandaian tipe ketiga ('Had + subjek + past participle'). Karena subjek melakukan tindakan aktif, bentuk kata kerja yang tepat adalah 'reinforced'."
+        },
+        {
+          "id": "s9",
+          "format": "structure",
+          "stem": "Archaeologists rely on radiocarbon dating ____ the approximate age of organic artifacts.",
+          "choices": {
+            "A": "determine",
+            "B": "for determine",
+            "C": "to determine",
+            "D": "determined"
+          },
+          "answer": "C",
+          "explanation": "Untuk menyatakan tujuan dari suatu tindakan ('rely on radiocarbon dating'), digunakan infinitif tujuan 'to determine'."
+        },
+        {
+          "id": "s10",
+          "format": "structure",
+          "stem": "The deeper oceanographers descend beneath the surface, ____ the surrounding water pressure becomes.",
+          "choices": {
+            "A": "the greater",
+            "B": "greater",
+            "C": "the greatest",
+            "D": "greatly"
+          },
+          "answer": "A",
+          "explanation": "Pola perbandingan berimbang 'The + komparatif ..., the + komparatif ...' menuntut bentuk komparatif di kedua klausa. Pasangan yang tepat untuk 'The deeper' adalah 'the greater'."
+        },
+        {
+          "id": "w1",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Each of the " },
+            { "text": "participants", "key": "A" },
+            { "text": " in the regional debate " },
+            { "text": "were", "key": "B" },
+            { "text": " given " },
+            { "text": "ten minutes", "key": "C" },
+            { "text": " to present " },
+            { "text": "their", "key": "D" },
+            { "text": " opening argument." }
+          ],
+          "answer": "B",
+          "explanation": "Subjek utama kalimat ini adalah 'Each' yang bersifat tunggal, sehingga kata kerja yang menyertainya harus berbentuk tunggal ('was'), bukan jamak ('were')."
+        },
+        {
+          "id": "w2",
+          "format": "written_expression",
+          "segments": [
+            { "text": "The newly " },
+            { "text": "installed", "key": "A" },
+            { "text": " solar panels generate " },
+            { "text": "enough", "key": "B" },
+            { "text": " electricity to power " },
+            { "text": "entire", "key": "C" },
+            { "text": " the campus " },
+            { "text": "library", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "C",
+          "explanation": "Kata sifat 'entire' harus diletakkan setelah kata sandang 'the' (menjadi 'the entire campus library'), bukan sebelum 'the'."
+        },
+        {
+          "id": "w3",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Marine biologists " },
+            { "text": "have", "key": "A" },
+            { "text": " observed that coral reefs " },
+            { "text": "recover", "key": "B" },
+            { "text": " much more " },
+            { "text": "rapid", "key": "C" },
+            { "text": " when water temperatures " },
+            { "text": "remain", "key": "D" },
+            { "text": " stable." }
+          ],
+          "answer": "C",
+          "explanation": "Kata yang menerangkan kata kerja 'recover' harus berupa kata keterangan (adverb), yaitu 'rapidly', bukan kata sifat 'rapid'."
+        },
+        {
+          "id": "w4",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Despite " },
+            { "text": "of", "key": "A" },
+            { "text": " heavy rainfall throughout the morning, the outdoor " },
+            { "text": "graduation", "key": "B" },
+            { "text": " ceremony " },
+            { "text": "proceeded", "key": "C" },
+            { "text": " according to " },
+            { "text": "schedule", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "A",
+          "explanation": "Preposisi 'Despite' tidak boleh diikuti kata 'of' (berbeda dengan 'In spite of'). Kata 'of' pada segmen A harus dihilangkan."
+        },
+        {
+          "id": "w5",
+          "format": "written_expression",
+          "segments": [
+            { "text": "A balanced diet " },
+            { "text": "rich", "key": "A" },
+            { "text": " in vitamins, minerals, and " },
+            { "text": "fibers", "key": "B" },
+            { "text": " helps " },
+            { "text": "maintaining", "key": "C" },
+            { "text": " steady energy levels " },
+            { "text": "during", "key": "D" },
+            { "text": " long study sessions." }
+          ],
+          "answer": "C",
+          "explanation": "Kata kerja 'helps' diikuti oleh bentuk dasar kata kerja ('maintain') atau 'to maintain', bukan bentuk gerund 'maintaining'."
+        },
+        {
+          "id": "w6",
+          "format": "written_expression",
+          "segments": [
+            { "text": "The ancient manuscript " },
+            { "text": "contains", "key": "A" },
+            { "text": " detailed maps that " },
+            { "text": "was", "key": "B" },
+            { "text": " drawn by " },
+            { "text": "medieval", "key": "C" },
+            { "text": " navigators centuries " },
+            { "text": "ago", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "B",
+          "explanation": "Kata ganti penghubung 'that' merujuk pada kata benda jamak 'detailed maps', sehingga kata kerja lampau yang tepat adalah 'were', bukan 'was'."
+        },
+        {
+          "id": "w7",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Modern acoustic engineers " },
+            { "text": "design", "key": "A" },
+            { "text": " concert halls to minimize echo, " },
+            { "text": "enhance", "key": "B" },
+            { "text": " clarity, and " },
+            { "text": "distribution", "key": "C" },
+            { "text": " sound evenly to every " },
+            { "text": "seat", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "C",
+          "explanation": "Struktur paralel setelah 'to' menuntut tiga kata kerja bentuk dasar yang setara: 'minimize', 'enhance', dan 'distribute' (bukan kata benda 'distribution')."
+        },
+        {
+          "id": "w8",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Although " },
+            { "text": "both", "key": "A" },
+            { "text": " copper and aluminum are " },
+            { "text": "widely", "key": "B" },
+            { "text": " used in wiring, copper is the " },
+            { "text": "best", "key": "C" },
+            { "text": " electrical conductor of the " },
+            { "text": "two", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "C",
+          "explanation": "Karena hanya membandingkan dua logam ('of the two'), digunakan bentuk komparatif 'better', bukan bentuk superlatif 'best'."
+        },
+        {
+          "id": "w9",
+          "format": "written_expression",
+          "segments": [
+            { "text": "During the winter " },
+            { "text": "solstice", "key": "A" },
+            { "text": ", regions located " },
+            { "text": "north", "key": "B" },
+            { "text": " of the Arctic Circle experience " },
+            { "text": "fewer", "key": "C" },
+            { "text": " daylight than at any other " },
+            { "text": "time", "key": "D" },
+            { "text": " of year." }
+          ],
+          "answer": "C",
+          "explanation": "Kata benda 'daylight' merupakan kata benda yang tidak dapat dihitung (uncountable noun), sehingga harus menggunakan 'less', bukan 'fewer'."
+        },
+        {
+          "id": "w10",
+          "format": "written_expression",
+          "segments": [
+            { "text": "Before submitting " },
+            { "text": "their", "key": "A" },
+            { "text": " final thesis, graduate candidates must " },
+            { "text": "verify", "key": "B" },
+            { "text": " that every citation " },
+            { "text": "is", "key": "C" },
+            { "text": " formatted " },
+            { "text": "accurate", "key": "D" },
+            { "text": "." }
+          ],
+          "answer": "D",
+          "explanation": "Kata yang menerangkan cara pemformatan ('is formatted') memerlukan kata keterangan (adverb) 'accurately', bukan kata sifat 'accurate'."
+        }
+      ]
+    }
+  ]
+}

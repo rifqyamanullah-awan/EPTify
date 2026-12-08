@@ -1,0 +1,703 @@
+{
+  "schema_version": "1.0",
+  "kind": "question_set",
+  "title": "Contoh Set Latihan EPTify (30 Soal Lengkap)",
+  "source": {
+    "origin": "own"
+  },
+  "sections": [
+    {
+      "type": "structure_written_expression",
+      "items": [
+        {
+          "id": "s1",
+          "format": "structure",
+          "stem": "The migration patterns of Arctic terns ____ researchers for decades because the birds travel from pole to pole each year.",
+          "choices": {
+            "A": "fascinating",
+            "B": "have fascinated",
+            "C": "they fascinate",
+            "D": "to fascinate"
+          },
+          "answer": "B",
+          "explanation": "Subjek kalimat adalah 'The migration patterns of Arctic terns' (jamak) dan keterangan waktu 'for decades' menuntut kata kerja bentuk present perfect 'have fascinated'."
+        },
+        {
+          "id": "s2",
+          "format": "structure",
+          "stem": "Not only ____ excessive heat during summer, but urban concrete surfaces also retain warmth long after sunset.",
+          "choices": {
+            "A": "do dark rooftops absorb",
+            "B": "dark rooftops absorb",
+            "C": "absorbing dark rooftops",
+            "D": "dark rooftops are absorbed"
+          },
+          "answer": "A",
+          "explanation": "Ketika kalimat diawali ungkapan negatif 'Not only', susunan subjek dan kata kerja bantu harus mengalami inversi menjadi 'do dark rooftops absorb'."
+        },
+        {
+          "id": "s3",
+          "format": "structure",
+          "stem": "Located at the confluence of two major rivers, ____ served as a vital trading post throughout the nineteenth century.",
+          "choices": {
+            "A": "where the settlement",
+            "B": "the settlement",
+            "C": "for the settlement",
+            "D": "that the settlement"
+          },
+          "answer": "B",
+          "explanation": "Frasa partisipial di awal kalimat membutuhkan subjek utama setelah koma, yaitu 'the settlement', yang langsung diikuti kata kerja 'served'."
+        },
+        {
+          "id": "s4",
+          "format": "structure",
+          "stem": "Botanists classify bamboo as a giant grass rather than a tree ____ its woody, hollow stems.",
+          "choices": {
+            "A": "despite",
+            "B": "although",
+            "C": "because",
+            "D": "whereas"
+          },
+          "answer": "A",
+          "explanation": "Bagian setelah bagian kosong adalah frasa nomina ('its woody, hollow stems'), sehingga diperlukan preposisi konsesif 'despite'."
+        },
+        {
+          "id": "s5",
+          "format": "structure",
+          "stem": "The microscope slides prepared by the laboratory assistants ____ carefully labeled before being placed in the incubator.",
+          "choices": {
+            "A": "was",
+            "B": "were",
+            "C": "is",
+            "D": "has been"
+          },
+          "answer": "B",
+          "explanation": "Inti subjek kalimat adalah kata benda jamak 'slides', sehingga kata kerja pasif yang sesuai adalah 'were'."
+        },
+        {
+          "id": "w1",
+          "format": "written_expression",
+          "segments": [
+            {
+              "text": "Solar panels "
+            },
+            {
+              "text": "installed",
+              "key": "A"
+            },
+            {
+              "text": " on residential roofs can "
+            },
+            {
+              "text": "significant",
+              "key": "B"
+            },
+            {
+              "text": " reduce monthly electricity "
+            },
+            {
+              "text": "expenses",
+              "key": "C"
+            },
+            {
+              "text": " during "
+            },
+            {
+              "text": "sunny",
+              "key": "D"
+            },
+            {
+              "text": " seasons."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Kata 'significant' menerangkan kata kerja 'reduce', sehingga harus berbentuk adverbia 'significantly'."
+        },
+        {
+          "id": "w2",
+          "format": "written_expression",
+          "segments": [
+            {
+              "text": "Each of the "
+            },
+            {
+              "text": "students",
+              "key": "A"
+            },
+            {
+              "text": " in the chemistry seminar "
+            },
+            {
+              "text": "have",
+              "key": "B"
+            },
+            {
+              "text": " submitted a "
+            },
+            {
+              "text": "detailed",
+              "key": "C"
+            },
+            {
+              "text": " proposal for the final "
+            },
+            {
+              "text": "experiment",
+              "key": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Subjek tunggal 'Each' membutuhkan kata kerja tunggal 'has', bukan 'have'."
+        },
+        {
+          "id": "w3",
+          "format": "written_expression",
+          "segments": [
+            {
+              "text": "Modern acoustic engineers "
+            },
+            {
+              "text": "design",
+              "key": "A"
+            },
+            {
+              "text": " concert halls to minimize echoes and "
+            },
+            {
+              "text": "distributing",
+              "key": "B"
+            },
+            {
+              "text": " sound waves "
+            },
+            {
+              "text": "evenly",
+              "key": "C"
+            },
+            {
+              "text": " across "
+            },
+            {
+              "text": "every",
+              "key": "D"
+            },
+            {
+              "text": " balcony."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Struktur paralel setelah 'to minimize ... and ...' menuntut bentuk dasar 'distribute', bukan 'distributing'."
+        },
+        {
+          "id": "w4",
+          "format": "written_expression",
+          "segments": [
+            {
+              "text": "Marine biologists "
+            },
+            {
+              "text": "discovered",
+              "key": "A"
+            },
+            {
+              "text": " that coral reefs "
+            },
+            {
+              "text": "grow",
+              "key": "B"
+            },
+            {
+              "text": " much "
+            },
+            {
+              "text": "more slower",
+              "key": "C"
+            },
+            {
+              "text": " when ocean temperatures rise "
+            },
+            {
+              "text": "abruptly",
+              "key": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Bentuk komparatif ganda 'more slower' tidak gramatikal; bentuk yang tepat adalah 'more slowly'."
+        },
+        {
+          "id": "w5",
+          "format": "written_expression",
+          "segments": [
+            {
+              "text": "The library archive "
+            },
+            {
+              "text": "contains",
+              "key": "A"
+            },
+            {
+              "text": " hundreds of historical maps, "
+            },
+            {
+              "text": "many",
+              "key": "B"
+            },
+            {
+              "text": " of "
+            },
+            {
+              "text": "whom",
+              "key": "C"
+            },
+            {
+              "text": " were drawn by early "
+            },
+            {
+              "text": "explorers",
+              "key": "D"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Kata ganti penghubung merujuk pada benda ('historical maps'), sehingga harus menggunakan 'which', bukan 'whom'."
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "passages": [
+        {
+          "id": "p1",
+          "title": "Bioluminescence in the Deep Ocean",
+          "paragraphs": [
+            [
+              "Below a depth of two hundred meters, sunlight fades into near-total darkness,",
+              "creating an environment where vision relies on internally generated light.",
+              "Bioluminescence, the production and emission of light by living organisms,",
+              "occurs through a chemical reaction between a light-emitting molecule called",
+              "luciferin and an enzyme known as luciferase. Unlike incandescent bulbs that",
+              "waste most of their energy as heat, biological light is remarkably efficient,",
+              "producing almost no thermal radiation."
+            ],
+            [
+              "Deep-sea creatures use this glow for survival in remarkably diverse ways.",
+              "Some species of squid eject luminous clouds to startle predators and escape,",
+              "while anglerfish dangle a glowing lure to attract unsuspecting prey toward",
+              "their jaws. Other organisms employ counter-illumination, matching the faint",
+              "blue light filtering down from above so their silhouettes vanish from",
+              "predators swimming beneath them."
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "Urban Community Gardens and Microclimates",
+          "paragraphs": [
+            [
+              "As metropolitan areas expand, asphalt roads and concrete buildings absorb",
+              "solar radiation during the day, creating localized zones of elevated",
+              "temperature known as urban heat islands. To counteract this effect, city",
+              "planners increasingly encourage the conversion of vacant lots into community",
+              "gardens. Through transpiration, leafy vegetable beds and fruit trees release",
+              "water vapor into the air, cooling surrounding streets by several degrees."
+            ],
+            [
+              "Beyond temperature regulation, neighborhood gardens strengthen civic ties",
+              "and improve local food security. Residents who cultivate shared plots learn",
+              "composting techniques, reduce household organic waste, and gain access to",
+              "fresh produce without relying on long-distance refrigerated transport."
+            ]
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "passage_id": "p1",
+          "question": "What is the main topic of the first passage?",
+          "choices": {
+            "A": "How sunlight penetrates deep ocean currents",
+            "B": "The mechanism and survival roles of deep-sea bioluminescence",
+            "C": "Why incandescent bulbs overheat underwater",
+            "D": "The hunting habits of shallow-water squid"
+          },
+          "answer": "B",
+          "explanation": "Paragraf pertama menjelaskan mekanisme kimiawi bioluminesensi, sedangkan paragraf kedua memaparkan fungsi bertahannya bagi makhluk laut dalam."
+        },
+        {
+          "id": "r2",
+          "passage_id": "p1",
+          "question": "According to the passage, how does biological light differ from incandescent bulbs?",
+          "choices": {
+            "A": "It requires higher water pressure to ignite",
+            "B": "It emits almost no heat energy",
+            "C": "It shines brighter than direct sunlight",
+            "D": "It relies on electrical currents in seawater"
+          },
+          "answer": "B",
+          "explanation": "Teks menyatakan bahwa cahaya biologis sangat efisien dan 'producing almost no thermal radiation' (hampir tidak menghasilkan radiasi panas)."
+        },
+        {
+          "id": "r3",
+          "passage_id": "p1",
+          "question": "The word 'startle' in paragraph 2 is closest in meaning to",
+          "choices": {
+            "A": "surprise",
+            "B": "nourish",
+            "C": "imitate",
+            "D": "capture"
+          },
+          "answer": "A",
+          "explanation": "Cumi-cumi menyemburkan awan bercahaya untuk mengejutkan ('startle' / 'surprise') predator agar dapat melarikan diri."
+        },
+        {
+          "id": "r4",
+          "passage_id": "p1",
+          "question": "What is the purpose of counter-illumination mentioned in the passage?",
+          "choices": {
+            "A": "To attract mates across long distances",
+            "B": "To hide an organism's shadow from predators below",
+            "C": "To illuminate prey hidden inside rocky crevices",
+            "D": "To warm the surrounding water during winter"
+          },
+          "answer": "B",
+          "explanation": "Counter-illumination menyamakan cahaya redup dari atas sehingga siluet/bayangan organisme tidak terlihat oleh predator di bawahnya."
+        },
+        {
+          "id": "r5",
+          "passage_id": "p1",
+          "question": "Which substance acts as an enzyme in bioluminescence?",
+          "choices": {
+            "A": "Luciferin",
+            "B": "Luciferase",
+            "C": "Thermal radiation",
+            "D": "Blue spectrum"
+          },
+          "answer": "B",
+          "explanation": "Paragraf 1 menyebutkan 'a light-emitting molecule called luciferin and an enzyme known as luciferase'."
+        },
+        {
+          "id": "r6",
+          "passage_id": "p2",
+          "question": "What causes the 'urban heat island' phenomenon described in the passage?",
+          "choices": {
+            "A": "Excessive irrigation in neighborhood parks",
+            "B": "Asphalt and concrete absorbing daytime solar heat",
+            "C": "Refrigerated trucks delivering fresh produce",
+            "D": "Water vapor released by fruit trees"
+          },
+          "answer": "B",
+          "explanation": "Jalan beraspal dan gedung beton menyerap radiasi matahari pada siang hari sehingga menciptakan zona suhu tinggi."
+        },
+        {
+          "id": "r7",
+          "passage_id": "p2",
+          "question": "How do community gardens help cool nearby streets?",
+          "choices": {
+            "A": "By blocking wind currents between tall buildings",
+            "B": "By releasing water vapor through plant transpiration",
+            "C": "By reflecting sunlight back into outer space",
+            "D": "By replacing soil with permeable pavement"
+          },
+          "answer": "B",
+          "explanation": "Melalui proses transpirasi, tanaman melepaskan uap air ke udara yang menurunkan suhu jalan di sekitarnya."
+        },
+        {
+          "id": "r8",
+          "passage_id": "p2",
+          "question": "The word 'vacant' in paragraph 1 is closest in meaning to",
+          "choices": {
+            "A": "empty",
+            "B": "crowded",
+            "C": "fertile",
+            "D": "expensive"
+          },
+          "answer": "A",
+          "explanation": "'Vacant lots' berarti lahan kosong ('empty')."
+        },
+        {
+          "id": "r9",
+          "passage_id": "p2",
+          "question": "Which of the following is NOT mentioned as a benefit of neighborhood gardens?",
+          "choices": {
+            "A": "Reducing organic household waste",
+            "B": "Improving access to fresh produce",
+            "C": "Generating municipal tax revenue",
+            "D": "Strengthening community relationships"
+          },
+          "answer": "C",
+          "explanation": "Paragraf kedua menyebutkan hubungan warga, pengurangan sampah organik lewat kompos, dan akses pangan segar, tetapi tidak menyebut pendapatan pajak."
+        },
+        {
+          "id": "r10",
+          "passage_id": "p2",
+          "question": "It can be inferred from the passage that community gardens reduce transport emissions by",
+          "choices": {
+            "A": "banning delivery vehicles from residential zones",
+            "B": "growing food locally instead of shipping it long distances",
+            "C": "converting organic waste into vehicle fuel",
+            "D": "planting trees along major highways"
+          },
+          "answer": "B",
+          "explanation": "Warga memperoleh hasil panen segar secara lokal tanpa bergantung pada transportasi berpendingin jarak jauh."
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "parts": [
+        {
+          "format": "short_conversation",
+          "scripts": [
+            {
+              "id": "ls1",
+              "audio": "ls1_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "Are you still planning to take the statistics seminar this afternoon?"
+                },
+                {
+                  "speaker": "man",
+                  "text": "Actually, the professor posted a notice that today's session has been postponed until Thursday."
+                }
+              ]
+            },
+            {
+              "id": "ls2",
+              "audio": "ls2_script.mp3",
+              "turns": [
+                {
+                  "speaker": "man",
+                  "text": "I can't seem to find my student ID card anywhere in my backpack."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Didn't you leave it at the circulation desk when you checked out those reference books?"
+                }
+              ]
+            },
+            {
+              "id": "ls3",
+              "audio": "ls3_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "The campus shuttle bus is running twenty minutes behind schedule because of the rain."
+                },
+                {
+                  "speaker": "man",
+                  "text": "In that case, we might as well walk to the science building; it's only ten minutes away."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l1",
+              "script_id": "ls1",
+              "question_audio": "l1_question.mp3",
+              "question": "What does the man say about the statistics seminar?",
+              "choices": {
+                "A": "It has been moved to a larger room",
+                "B": "It will take place on Thursday instead of today",
+                "C": "The professor canceled the entire course",
+                "D": "Attendance is optional this afternoon"
+              },
+              "answer": "B",
+              "explanation": "Pria tersebut menjelaskan bahwa sesi hari ini ditunda hingga hari Kamis ('postponed until Thursday')."
+            },
+            {
+              "id": "l2",
+              "script_id": "ls2",
+              "question_audio": "l2_question.mp3",
+              "question": "Where does the woman think the man's ID card is?",
+              "choices": {
+                "A": "Inside his backpack",
+                "B": "At the library circulation desk",
+                "C": "In the campus bookstore",
+                "D": "On the dormitory table"
+              },
+              "answer": "B",
+              "explanation": "Wanita tersebut mengingatkan bahwa pria itu mungkin meninggalkannya di meja sirkulasi perpustakaan saat meminjam buku referensi."
+            },
+            {
+              "id": "l3",
+              "script_id": "ls3",
+              "question_audio": "l3_question.mp3",
+              "question": "What does the man suggest they do?",
+              "choices": {
+                "A": "Wait inside until the rain stops",
+                "B": "Take a taxi to the campus gate",
+                "C": "Walk to the science building",
+                "D": "Call the shuttle bus driver"
+              },
+              "answer": "C",
+              "explanation": "Karena bus terlambat 20 menit dan gedung sains hanya berjarak 10 menit jalan kaki, pria tersebut menyarankan untuk berjalan kaki saja."
+            }
+          ]
+        },
+        {
+          "format": "long_conversation",
+          "scripts": [
+            {
+              "id": "ls4",
+              "audio": "ls4_script.mp3",
+              "turns": [
+                {
+                  "speaker": "woman",
+                  "text": "Excuse me, Professor Miller. Do you have a moment to discuss my research outline on renewable microgrids?"
+                },
+                {
+                  "speaker": "man",
+                  "text": "Of course, Clara. Come on in. I read your draft last night, and your comparison of solar and wind storage was very thorough."
+                },
+                {
+                  "speaker": "woman",
+                  "text": "Thank you! However, I'm worried that my third section on battery recycling might be too broad for a fifteen-page paper."
+                },
+                {
+                  "speaker": "man",
+                  "text": "I agree. Instead of covering every battery chemistry, why don't you focus exclusively on lithium-iron-phosphate systems used in campus facilities?"
+                },
+                {
+                  "speaker": "woman",
+                  "text": "That makes a lot of sense. I can also include data from our engineering building's solar array."
+                },
+                {
+                  "speaker": "man",
+                  "text": "Exactly. Bring me the revised outline next Monday before class."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l4",
+              "script_id": "ls4",
+              "question_audio": "l4_question.mp3",
+              "question": "What is the main purpose of the woman's visit?",
+              "choices": {
+                "A": "To request an extension on her final exam",
+                "B": "To get feedback on her research paper outline",
+                "C": "To apply for a lab assistant position",
+                "D": "To borrow equipment from the engineering building"
+              },
+              "answer": "B",
+              "explanation": "Clara menemui Profesor Miller untuk mendiskusikan kerangka makalah penelitiannya tentang microgrid terbarukan."
+            },
+            {
+              "id": "l5",
+              "script_id": "ls4",
+              "question_audio": "l5_question.mp3",
+              "question": "What concern does the woman express about her third section?",
+              "choices": {
+                "A": "It lacks reliable academic sources",
+                "B": "The topic may be too broad for the page limit",
+                "C": "She forgot to include wind energy statistics",
+                "D": "The conclusion contradicts her thesis statement"
+              },
+              "answer": "B",
+              "explanation": "Ia khawatir bagian ketiga tentang daur ulang baterai terlalu luas untuk makalah sepanjang 15 halaman."
+            },
+            {
+              "id": "l6",
+              "script_id": "ls4",
+              "question_audio": "l6_question.mp3",
+              "question": "What does the professor advise the woman to do?",
+              "choices": {
+                "A": "Eliminate the third section completely",
+                "B": "Focus on one specific type of battery system",
+                "C": "Double the length of her paper",
+                "D": "Interview local utility company managers"
+              },
+              "answer": "B",
+              "explanation": "Profesor menyarankan agar ia fokus secara khusus pada sistem baterai lithium-iron-phosphate."
+            },
+            {
+              "id": "l7",
+              "script_id": "ls4",
+              "question_audio": "l7_question.mp3",
+              "question": "When will the woman submit her revised outline?",
+              "choices": {
+                "A": "Tomorrow afternoon",
+                "B": "This Friday",
+                "C": "Next Monday before class",
+                "D": "At the end of the semester"
+              },
+              "answer": "C",
+              "explanation": "Profesor memintanya membawa kerangka yang telah direvisi pada hari Senin depan sebelum kelas dimulai."
+            }
+          ]
+        },
+        {
+          "format": "talk",
+          "scripts": [
+            {
+              "id": "ls5",
+              "audio": "ls5_script.mp3",
+              "turns": [
+                {
+                  "speaker": "narrator",
+                  "text": "Welcome to the university botanical conservatory. Before we begin our guided tour, please remember that the glasshouses maintain tropical humidity levels above eighty percent, so keep your camera lenses covered until they adjust to the warm air. Our collection features over four hundred endangered orchid species rescued from logging sites across Southeast Asia. Notice how most of these orchids are epiphytes—they grow harmlessly on tree branches rather than in soil, absorbing moisture and nutrients directly from rain and mist. At the end of the walkway, you will see our pollination research station, where graduate students monitor how night-flying moths transfer pollen between rare blossoms."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "l8",
+              "script_id": "ls5",
+              "question_audio": "l8_question.mp3",
+              "question": "Why does the speaker advise visitors to keep camera lenses covered at first?",
+              "choices": {
+                "A": "Photography is prohibited inside the conservatory",
+                "B": "High humidity and warm air may fog the lenses",
+                "C": "Bright flashes can harm delicate orchid petals",
+                "D": "Sprinklers operate continuously along the walkway"
+              },
+              "answer": "B",
+              "explanation": "Rumah kaca memiliki kelembapan tropis di atas 80%, sehingga lensa kamera perlu ditutup sementara agar menyesuaikan diri dengan udara hangat."
+            },
+            {
+              "id": "l9",
+              "script_id": "ls5",
+              "question_audio": "l9_question.mp3",
+              "question": "How do epiphytic orchids obtain nutrients according to the talk?",
+              "choices": {
+                "A": "From deep roots buried in clay soil",
+                "B": "By absorbing nutrients from host tree sap",
+                "C": "Directly from rain and mist while resting on branches",
+                "D": "Through synthetic fertilizers sprayed daily"
+              },
+              "answer": "C",
+              "explanation": "Anggrek epifit tumbuh menempel tanpa merugikan cabang pohon serta menyerap air dan nutrisi langsung dari hujan dan kabut."
+            },
+            {
+              "id": "l10",
+              "script_id": "ls5",
+              "question_audio": "l10_question.mp3",
+              "question": "What are graduate students studying at the end of the walkway?",
+              "choices": {
+                "A": "Soil erosion in Southeast Asian forests",
+                "B": "Pollination of rare orchids by night-flying moths",
+                "C": "Solar heating systems for glasshouses",
+                "D": "Genetic modification of commercial flowers"
+              },
+              "answer": "B",
+              "explanation": "Di stasiun penelitian penyerbukan, mahasiswa pascasarjana mengamati bagaimana ngengat malam memindahkan serbuk sari antar-bunga langka."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
