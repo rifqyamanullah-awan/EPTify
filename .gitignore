@@ -5,3 +5,4 @@ settings.json
 .env
 dist/
 build/
+EPTify.spec
