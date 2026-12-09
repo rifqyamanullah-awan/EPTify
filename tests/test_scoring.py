@@ -5,70 +5,52 @@ from pathlib import Path
 
 import pytest
 
-from eptify.core.schemas.question_set import QuestionSet
-from eptify.core.scoring import flatten_items, is_correct, score_attempt
+from eptify.core.schemas.question_set import QuestionSetDocument
+from eptify.core.scoring import extract_all_items, score_attempt
 
 FIXTURE = Path(__file__).parent / "fixtures" / "set_valid.json"
 
 
 @pytest.fixture
-def sample_document() -> QuestionSet:
+def sample_document() -> QuestionSetDocument:
     raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    return QuestionSet.model_validate(raw)
+    return QuestionSetDocument.model_validate(raw)
 
 
-def test_is_correct():
-    assert is_correct("A", "A") is True
-    assert is_correct("b", "B") is True
-    assert is_correct("A", "C") is False
-    assert is_correct("A", None) is False
-    assert is_correct("A", "") is False
-    assert is_correct(None, "A") is False
-
-
-def test_flatten_items_mengikuti_urutan_tes(sample_document):
-    items = flatten_items(sample_document)
-    # Urutan resmi: listening (6 soal), structure_written_expression (2 soal), reading (2 soal)
+def test_extract_all_items_mengurutkan_bagian_tes(sample_document):
+    items = extract_all_items(sample_document)
     assert len(items) == 10
-    assert [i["section"] for i in items[:6]] == ["listening"] * 6
-    assert [i["section"] for i in items[6:8]] == ["structure_written_expression"] * 2
-    assert [i["section"] for i in items[8:]] == ["reading"] * 2
-    assert [i["number"] for i in items] == list(range(1, 11))
-
-
-def test_score_attempt_dengan_list_dict_dan_soal_kosong():
-    questions = [
-        {"id": "s1", "section": "structure_written_expression", "answer": "D"},
-        {"id": "w1", "section": "structure_written_expression", "answer": "C"},
-        {"id": "r1", "section": "reading", "answer": "A"},
+    assert [item["section_type"] for item in items] == [
+        "structure_written_expression",
+        "structure_written_expression",
+        "reading",
+        "reading",
+        "listening",
+        "listening",
+        "listening",
+        "listening",
+        "listening",
+        "listening",
     ]
-    # s1 benar, w1 tidak dijawab (masuk salah), r1 salah, "unknown" diabaikan
-    answers = {"s1": "D", "r1": "B", "unknown_id": "A"}
-
-    hasil = score_attempt(questions, answers)
-
-    assert hasil["total_correct"] == 1
-    assert hasil["total_incorrect"] == 2
-    assert hasil["total_questions"] == 3
-    assert "percent" not in hasil
-    assert hasil["by_section"]["structure_written_expression"] == {
-        "correct": 1,
-        "incorrect": 1,
-        "total": 2,
-    }
-    assert hasil["by_section"]["reading"] == {
-        "correct": 0,
-        "incorrect": 1,
-        "total": 1,
-    }
 
 
-def test_score_attempt_dengan_question_set(sample_document):
-    # Jawab benar semua soal dari fixture
-    items = flatten_items(sample_document)
-    answers = {item["id"]: item["answer"] for item in items if item["answer"]}
+def test_score_attempt_menghitung_benar_salah_dan_tidak_dijawab(sample_document):
+    items = extract_all_items(sample_document)
+    answers = {entry["id"]: entry["item"].answer for entry in items}
+    answers["s1"] = "A"
+    answers["w1"] = None
 
-    hasil = score_attempt(sample_document, answers)
-    assert hasil["total_correct"] == 10
-    assert hasil["total_incorrect"] == 0
-    assert hasil["total_questions"] == 10
+    result = score_attempt(sample_document, answers)
+
+    assert result.total_correct == 8
+    assert result.total_questions == 10
+    assert result.item_results["s1"] is False
+    assert result.item_results["w1"] is False
+    assert [
+        (section.section_type, section.correct, section.total)
+        for section in result.by_section
+    ] == [
+        ("structure_written_expression", 0, 2),
+        ("reading", 2, 2),
+        ("listening", 6, 6),
+    ]
